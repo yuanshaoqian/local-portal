@@ -1,5 +1,7 @@
 # Exact reviewed source files; no globs or runtime data.
+.dockerignore
 .gitignore
+Dockerfile
 LICENSE
 README.en.md
 README.md
@@ -8,6 +10,7 @@ SECURITY.md
 THIRD_PARTY_NOTICES.md
 ai-provider.js
 bookmarks-api.js
+docker-compose.yml
 docs/screenshots/ai-assistant-en.png
 docs/screenshots/ai-assistant-zh.png
 docs/screenshots/bookmarks-en.png

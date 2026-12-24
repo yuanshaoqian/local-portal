@@ -146,6 +146,18 @@ Translations are local and dependency-free. Add or adjust trusted UI strings in 
 
 ## 快速开始
 
+### Docker（推荐）
+
+~~~bash
+mkdir local-portal && cd local-portal
+curl -O https://raw.githubusercontent.com/yuanshaoqian/local-portal/main/docker-compose.yml
+docker compose up -d
+~~~
+
+浏览器访问 http://127.0.0.1:8888，首次设置 4–6 位锁屏 PIN。默认只绑定本机环回地址；设置好 PIN 后，如需局域网访问，把 `docker-compose.yml` 里的端口改为 `"8888:8888"`，并把你的局域网 IP/主机名加进 `PORTAL_ALLOWED_HOSTS`，同时用防火墙限制访问范围。运行数据保存在当前目录的 `data/`，**不要提交 Git 或分享**。镜像由 GitHub Actions 发布到 `ghcr.io/yuanshaoqian/local-portal:latest`，也可以用仓库里的 `Dockerfile` 自行构建。
+
+### 源码运行
+
 需要 Node.js 24.x（不需要 npm install、数据库或第三方运行时依赖）。下载并解压源码 ZIP，进入 local-portal 目录。Windows 可双击 run.cmd；Linux/macOS 在目录里执行 ./start.sh 或 node server.js。Windows 便携包若发布则内置 Node.js x64，无需事先安装。启动命令以前台运行，Ctrl+C 结束当前实例，不会杀掉其他 Node 进程。
 
 ~~~bash

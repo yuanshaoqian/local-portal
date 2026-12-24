@@ -1,0 +1,18 @@
+services:
+  local-portal:
+    image: ghcr.io/yuanshaoqian/local-portal:latest
+    container_name: local-portal
+    restart: unless-stopped
+    ports:
+      # Loopback only by default. After setting your PIN, change to
+      # "8888:8888" to reach it from your LAN (see README security notes).
+      - "127.0.0.1:8888:8888"
+    environment:
+      # Required for first-time PIN setup inside a container; the port is
+      # bound to host loopback above, so setup stays local by default.
+      PORTAL_ALLOW_REMOTE_SETUP: "1"
+      # Add your LAN IP/hostname here when exposing beyond loopback,
+      # e.g. "localhost,127.0.0.1,192.168.1.10,portal.lan"
+      PORTAL_ALLOWED_HOSTS: "localhost,127.0.0.1"
+    volumes:
+      - ./data:/data

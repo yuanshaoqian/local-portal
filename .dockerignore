@@ -1,0 +1,15 @@
+.git
+.github
+data
+backups
+dist
+docs
+test
+node_modules
+*.log
+*.zip
+*.tar.gz
+.env
+.env.*
+*.pem
+*.key
