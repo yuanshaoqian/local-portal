@@ -1,6 +1,7 @@
 # Exact reviewed source files; no globs or runtime data.
 .gitignore
 LICENSE
+README.en.md
 README.md
 RELEASE-CHECKLIST.md
 SECURITY.md

@@ -8,7 +8,7 @@ Local Portal 是一个自托管、可配置的个人服务门户：用多场景�
 
 > Self-hosted personal dashboard · Multi-scene desktop · Bookmarks · Markdown notes · Data widgets · Optional AI assistant
 >
-> **简体中文 / English** — change the interface language in Manage & settings. Your own content is never translated.
+> **简体中文 / [English](README.en.md)** — change the interface language in Manage & settings. Your own content is never translated.
 
 ![Local Portal 中文模拟桌面：服务状态、流量趋势、服务清单、自定义卡片与 Markdown 便签](docs/screenshots/desktop-zh.png)
 
