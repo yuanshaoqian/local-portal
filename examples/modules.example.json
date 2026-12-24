@@ -1,0 +1,31 @@
+{
+  "modules": [
+    {
+      "id": "service-status",
+      "enabled": true,
+      "settings": {
+        "staleAfterSec": 120
+      }
+    },
+    {
+      "id": "daily-news",
+      "enabled": false,
+      "settings": {
+        "url": ""
+      }
+    },
+    {
+      "id": "ai-context",
+      "enabled": false,
+      "settings": {
+        "layout": false,
+        "serviceStatus": false,
+        "reports": false,
+        "notes": false,
+        "files": false,
+        "clipboard": false,
+        "news": false
+      }
+    }
+  ]
+}

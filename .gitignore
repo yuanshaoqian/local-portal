@@ -1,0 +1,28 @@
+# Runtime data & secrets - never commit
+data/
+backups/
+dist/
+
+# Runtime artifacts
+portal.log
+portal.pid
+*.tmp
+
+# Manual source backups
+public/*.bak*
+*.bak
+
+# Editor / OS / Node
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+# Local release artifacts and data-dir locks
+*.zip
+*.tar.gz
+*.sha256
+.portal-running.lock
+.env
+.env.*
+*.pem
+*.key

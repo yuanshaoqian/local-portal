@@ -1,0 +1,9 @@
+# Release gate / 发布验收
+
+- [ ] Owner has approved the project name, public repository destination and application license. Confirm scope includes any third-party attribution; do not confuse the Node runtime license with the application license.
+- [ ] Export only the reviewed source snapshot from the explicit release allowlist; no old Git history, runtime data, personal endpoint, key, private host name, build cache, or backup. Verify archive checksum and every source file hash. Audit source and release archive with private identifiers handled locally.
+- [ ] Fresh source ZIP on Linux and Windows: unpack under a new path containing spaces, start with a dedicated empty data directory and free port, local-only listener, first PIN setup, fresh empty desktop, authenticate and restart with persistent config. Ensure duplicate port/data-dir starts fail and existing service remains running.
+- [ ] Run npm test, browser smoke, notes, and AI tests using synthetic accounts/data and local fake endpoints. Test upload, download, image, optional modules, PIN, stale writes, authorization, cancellation, malicious content rejection, and recovery.
+- [ ] If distributing a bundled Windows runtime, verify official archive SHA256, full upstream license, platform and version. Execute the exact ZIP on Windows; document that source install requires Node 24. Do not mark any unchecked platform or service as verified.
+- [ ] Review backup/restore steps, trusted-LAN/TLS deployment and data-directory lock recovery. No overwrite of existing 8888 deployment. Optional external API providers cannot be proven by local mocks: real provider acceptance is a separate user-controlled test.
+- [ ] Publish only the clean source snapshot and verified release assets. No personal settings/history or private repository history. Obtain explicit approval for exact target and license before making the first public push.
