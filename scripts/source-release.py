@@ -30,8 +30,7 @@ with ZipFile(buf,'w') as z:
         if typ!='blob' or mode not in ('100644','100755'):
             raise SystemExit('Non-regular source: '+n)
         b=git('cat-file','blob',oid)
-        screenshots={'docs/screenshots/desktop-en.png','docs/screenshots/desktop-zh.png','docs/screenshots/settings-en.png','docs/screenshots/mobile-en.png'}
-        if n in screenshots:
+        if n.startswith('docs/screenshots/') and n.endswith('.png'):
             import struct
             if len(b)<33 or len(b)>2*1024*1024 or b[:8]!=bytes.fromhex('89504e470d0a1a0a') or b[12:16]!=b'IHDR':raise SystemExit('Invalid screenshot: '+n)
             width,height=struct.unpack('>II',b[16:24])
