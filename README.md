@@ -89,6 +89,18 @@ AI 可以基于已授权的模拟报表给出结论，并把新建便签等门�
   <img src="docs/screenshots/mobile-en.png" alt="Mobile Local Portal dashboard with simulated data" width="24%" />
 </p>
 
+英文截图使用英文模拟资讯、书签、剪贴板和 AI 对话；截图脚本会检查这些页面没有中文残留。
+
+<p align="center">
+  <img src="docs/screenshots/workspace-en.png" alt="English Local Portal workspace with simulated data" width="49%" />
+  <img src="docs/screenshots/operations-en.png" alt="English Local Portal operations scene with simulated data" width="49%" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/bookmarks-en.png" alt="English Local Portal bookmarks with simulated data" width="49%" />
+  <img src="docs/screenshots/ai-assistant-en.png" alt="English Local Portal AI assistant with simulated data" width="49%" />
+</p>
+
 ## 演示数据 / Try the demo
 
 `examples/demo-config.json` 现在包含 **Home、Workspace、Operations** 三个模拟场景，以及服务、文件夹、折线图、柱状图、环形图、数据表、自定义 HTML 卡片和 Markdown 便签。示例图表为静态数据，服务链接仅指向 `example.org`，且不启用端口探测；可选模块保持关闭。因此直接运行 demo 时，新闻组件会提示先配置资讯接口，文件、剪贴板和书签组件也需要你自行添加内容。README 截图则由截图脚本在隔离实例中补齐这些模拟数据。
