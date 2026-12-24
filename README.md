@@ -1,34 +1,99 @@
 # Local Portal 1.3.0
 
-一个自托管、可配置的个人服务门户。核心是多场景桌面、服务/文件夹、书签和组件；运维状态、新闻、AI 上下文等属于**可选模块**，不依赖特定业务平台。新安装默认空桌面、时钟、渐变背景，不主动连接示例服务或外部数据源。
+**把散落在浏览器、内网和各种工具里的入口，收进一个自己掌控的桌面。**
 
+Local Portal 是一个自托管、可配置的个人服务门户：用多场景页面管理服务与文件夹，用书签中心沉淀链接，用组件和数据插件把指标、报表、便签、文件与剪贴板放到同一块桌面上；需要时，还可以接入可选的服务状态、资讯数据源和 AI 助手。它适合家庭服务器、NAS、个人云主机、办公室电脑和可信局域网，不依赖特定业务平台，也不要求把私人配置交给第三方 SaaS。
 
-> Self-hosted personal dashboard · Bookmarks · Markdown notes · Data widgets · Optional AI assistant
+新安装默认是空桌面、时钟和渐变背景，不主动连接示例服务或外部数据源。服务状态、新闻、AI 上下文等能力都属于**可选模块**，默认关闭，由使用者逐项启用和授权。
+
+> Self-hosted personal dashboard · Multi-scene desktop · Bookmarks · Markdown notes · Data widgets · Optional AI assistant
 >
 > **简体中文 / English** — change the interface language in Manage & settings. Your own content is never translated.
 
+![Local Portal 中文模拟桌面：服务状态、流量趋势、服务清单、自定义卡片与 Markdown 便签](docs/screenshots/desktop-zh.png)
+
+## 为什么用 Local Portal
+
+- **一个入口，多个场景**：为日常、项目、运维、家庭等用途建立独立页面；每页拥有自己的服务、文件夹、组件布局和便签。
+- **本地优先，边界清楚**：运行数据保存在自己的数据目录；外部接口、AI 上下文和报表授权都必须显式开启。
+- **不只是链接墙**：书签、Markdown 便签、文件快传、云剪贴板、主机状态、番茄钟、资讯、图表和报表可以组合成真正的工作台。
+- **可扩展但不失控**：数据插件支持折线图、柱状图、环形图和表格；自定义 HTML 组件运行在隔离 iframe 中，AI 修改门户前必须先预览并由用户确认。
+- **轻量部署**：只需要 Node.js 24.x，不需要数据库或第三方运行时依赖；默认只监听 `127.0.0.1`，并提供 PIN 锁屏与中英文界面。
+
+## 功能一览
+
+| 能力 | 可以做什么 |
+| --- | --- |
+| 多场景桌面 | 页面切换、服务与文件夹、站内搜索、搜索引擎切换、壁纸与渐变背景、响应式布局 |
+| 书签中心 | 目录、标签、收藏、最近添加/访问、回收站、浏览器书签导入、JSON 备份与恢复，以及多种书签组件 |
+| 内置组件 | 时钟、主机状态、番茄钟、每日新闻、文件快传、云剪贴板、快捷便签和书签组件；支持尺寸调整与同尺寸叠放 |
+| 数据插件 | 静态内嵌数据或自定义 JSON 接口；折线图、柱状图、环形图、数据表；支持刷新周期、备用接口和认证头 |
+| 自定义组件 | 添加 HTML / iframe 卡片，把自己的小工具、状态页或可视化嵌入桌面 |
+| Markdown 便签 | 按页面保存，支持任务列表、代码、链接和图片；可置顶、换色、隐藏与恢复 |
+| 可选模块 | 服务端口连通状态、JSON 资讯数据源、AI 上下文分类授权，默认全部关闭 |
+| AI 助手 | 支持 OpenAI 兼容接口与 n8n / Webhook；可分析已授权报表，并生成需确认后才执行的门户操作计划 |
+| 安全与迁移 | PIN 锁屏、默认回环监听、Host 限制、配置冲突保护、本地备份、普通配置导出不包含密钥 |
+
 ## 界面预览 / Screenshots
 
-以下截图来自独立演示实例，所有服务、指标、报表和便签均为模拟数据。真实的新安装仍保持空白桌面，并不会自动启用外部数据源或导入私人配置。
+以下截图由 `scripts/screenshots.cjs` 在隔离的临时实例中自动生成。服务、指标、报表、资讯、书签、文件、剪贴板、便签和 AI 回复全部为模拟数据；截图实例额外启用了本机模拟的服务探测、资讯接口和 AI 接口。真实的新安装仍保持空白桌面，不会自动启用这些模块，也不会导入私人配置。
 
-**Desktop · English**
+### 日常桌面：状态、趋势、清单与便签
 
-![English Local Portal desktop with demo traffic chart, inventory, and sticky note](docs/screenshots/desktop-en.png)
+页首大图就是日常桌面：服务连通摘要、时钟、自定义 KPI、任务卡、流量折线图、服务清单、服务图标、文件夹和 Markdown 便签可以出现在同一页。
 
-**Desktop · 简体中文**
+### 工作台：主机、专注、资讯、文件与剪贴板
 
-![简体中文 Local Portal 模拟工作台](docs/screenshots/desktop-zh.png)
+第二个场景组合了主机状态、番茄钟、容量环形图、模拟资讯、文件快传、云剪贴板、常用书签、自定义专注卡和便签。
+
+![Local Portal 工作台模拟截图](docs/screenshots/workspace-zh.png)
+
+### 运维场景：快捷导航、延迟、告警与错误预算
+
+运维页展示书签快捷导航、自定义错误预算卡、服务延迟柱状图、告警队列表格、端口状态和值班便签。
+
+![Local Portal 运维场景模拟截图](docs/screenshots/operations-zh.png)
+
+### 书签中心：目录、标签、收藏与导入
+
+书签可按目录和标签组织，支持搜索、收藏、最近添加/访问、回收站、浏览器导入和备份恢复；桌面上还能使用常用书签、书签文件夹、最近收藏、快捷导航等组件。
+
+![Local Portal 书签中心模拟截图](docs/screenshots/bookmarks-zh.png)
+
+### AI 助手：先分析，再确认操作
+
+AI 可以基于已授权的模拟报表给出结论，并把新建便签等门户操作生成待确认计划。计划会展示目标和参数，只有点击「执行」后才写入配置。
+
+![Local Portal AI 助手模拟截图](docs/screenshots/ai-assistant-zh.png)
+
+### 组件中心与可选模块
+
+组件中心统一管理内置组件、布局叠放、数据插件和自定义组件；可选模块则把服务状态、资讯数据源和 AI 上下文授权分开控制。
 
 <p align="center">
-  <img src="docs/screenshots/settings-en.png" alt="English settings and language selector" width="620" />
-  <img src="docs/screenshots/mobile-en.png" alt="Mobile dashboard with simulated data" width="260" />
+  <img src="docs/screenshots/widget-library-zh.png" alt="Local Portal 组件中心与数据插件" width="49%" />
+  <img src="docs/screenshots/optional-modules-zh.png" alt="Local Portal 可选模块与 AI 上下文授权" width="49%" />
+</p>
+
+### 锁屏、英文界面与移动端
+
+界面语言只翻译内置 UI，不翻译用户录入的服务名、书签、便签和报表内容。桌面布局会自动适配手机宽度。
+
+<p align="center">
+  <img src="docs/screenshots/lockscreen-zh.png" alt="Local Portal PIN 锁屏" width="49%" />
+  <img src="docs/screenshots/settings-en.png" alt="Local Portal English settings and language selector" width="49%" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/desktop-en.png" alt="English Local Portal desktop with simulated data" width="72%" />
+  <img src="docs/screenshots/mobile-en.png" alt="Mobile Local Portal dashboard with simulated data" width="24%" />
 </p>
 
 ## 演示数据 / Try the demo
 
-示例文件 examples/demo-config.json 包含模拟服务、流量趋势、库存报表、容量环形图、自定义 HTML 卡片及 Markdown 便签。示例图表为静态数据，服务链接仅指向 example.org 且不启用端口探测。不要覆盖正在使用的 data 目录。
+`examples/demo-config.json` 现在包含 **Home、Workspace、Operations** 三个模拟场景，以及服务、文件夹、折线图、柱状图、环形图、数据表、自定义 HTML 卡片和 Markdown 便签。示例图表为静态数据，服务链接仅指向 `example.org`，且不启用端口探测；可选模块保持关闭。因此直接运行 demo 时，新闻组件会提示先配置资讯接口，文件、剪贴板和书签组件也需要你自行添加内容。README 截图则由截图脚本在隔离实例中补齐这些模拟数据。
 
-在一个新的专用数据目录中运行 demo，首次打开仍需自行设置 PIN：
+在一个新的专用数据目录中运行 demo，首次打开仍需自行设置 PIN。不要覆盖正在使用的 `data` 目录：
 
 ~~~bash
 # Linux / macOS (from the project folder)
@@ -52,11 +117,20 @@ $env:PORT = "8887"
 
 打开 http://127.0.0.1:8887。停止演示不影响自己的门户。
 
+重新生成 README 截图需要 `playwright-core` 和本机 Chrome / Chromium。脚本使用临时数据目录和回环模拟接口，不读取真实门户数据：
+
+~~~bash
+npm install --no-save playwright-core
+npm run screenshots
+# 如需指定模块或浏览器路径：
+# PORTAL_PLAYWRIGHT_MODULE=/path/to/playwright-core PORTAL_CHROME_PATH=/path/to/chrome npm run screenshots
+~~~
+
 ## 界面语言 / Interface language
 
 管理与设置 → 界面语言 → 简体中文 / English → 保存。语言偏好跟随门户配置，切换后刷新并跨设备同步。旧配置缺省为简体中文。内置导航、设置、组件、书签、便签、锁屏和 AI 操作界面采用本地词表；用户录入内容、报表数据、书签名称与 AI 回复原样保留。外部接口返回的错误/文本可能保留来源语言。
 
-Translations are local and dependency-free. Add or adjust trusted UI strings in public/locales-en.js. The UI translates static strings only, never rendered user data.
+Translations are local and dependency-free. Add or adjust trusted UI strings in `public/locales-en.js`. The UI translates static strings only, never rendered user data.
 
 ## 快速开始
 
@@ -96,6 +170,8 @@ npm test
 # 可选浏览器验收，需要 playwright-core 和本机 Chrome；
 # npm install --no-save playwright-core
 npm run test:browser
+# 重新生成 README 的全功能模拟截图（隔离临时实例 + 回环模拟接口）
+npm run screenshots
 ~~~
 
 测试使用独立临时数据、回环模拟端点，不访问已有书签、业务系统或真实 AI 接口。浏览器脚本可用 PORTAL_PLAYWRIGHT_MODULE 指定已安装的 playwright-core 路径，用 PORTAL_CHROME_PATH 指定浏览器路径。
