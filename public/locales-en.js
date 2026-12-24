@@ -302,6 +302,7 @@
   "简短备注": "Short note",
   "纯色/渐变": "Solid / gradient",
   "组件中心 & 数据插件": "Widgets & data plugins",
+  "数据插件": "Data plugins",
   "组件内容类型": "Widget content type",
   "组件名称": "Widget name",
   "组件尺寸": "Widget size",
