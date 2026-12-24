@@ -41,17 +41,32 @@ function json(res, value) {
 }
 
 async function startMockProvider() {
+  let locale = 'zh';
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
     if (url.pathname === '/news') {
+      const titles = locale === 'en' ? [
+        'Demo news: a self-hosted dashboard brings everyday services into one place',
+        'Demo news: local-first tools keep data boundaries and portability in view',
+        'Demo news: widget desktops put operations metrics beside personal focus',
+        'Demo news: preview-first AI actions become a safer default',
+        'Demo news: bookmarks, notes, and file transfer share one workspace',
+      ] : [
+        '模拟资讯：自托管仪表盘把常用服务收进一个入口',
+        '模拟资讯：本地优先工具更重视数据边界与可迁移性',
+        '模拟资讯：组件化桌面让运维指标和个人效率并排出现',
+        '模拟资讯：AI 操作先预览、再确认，成为个人工具新常态',
+        '模拟资讯：书签、便签与文件快传开始共享同一工作台',
+      ];
+      const slugs = ['dashboard', 'local-first', 'widgets', 'ai-actions', 'workspace'];
+      const sources = ['DEMO Wire', 'DEMO Tech', 'DEMO Lab', 'DEMO AI', 'DEMO Daily'];
       return json(res, {
-        items: [
-          { title: '模拟资讯：自托管仪表盘把常用服务收进一个入口', url: 'https://example.org/news/dashboard', source: 'DEMO Wire', content: 'Simulated item' },
-          { title: '模拟资讯：本地优先工具更重视数据边界与可迁移性', url: 'https://example.org/news/local-first', source: 'DEMO Tech', content: 'Simulated item' },
-          { title: '模拟资讯：组件化桌面让运维指标和个人效率并排出现', url: 'https://example.org/news/widgets', source: 'DEMO Lab', content: 'Simulated item' },
-          { title: '模拟资讯：AI 操作先预览、再确认，成为个人工具新常态', url: 'https://example.org/news/ai-actions', source: 'DEMO AI', content: 'Simulated item' },
-          { title: '模拟资讯：书签、便签与文件快传开始共享同一工作台', url: 'https://example.org/news/workspace', source: 'DEMO Daily', content: 'Simulated item' },
-        ],
+        items: titles.map((title, index) => ({
+          title,
+          url: `https://example.org/news/${slugs[index]}`,
+          source: sources[index],
+          content: 'Simulated item',
+        })),
       });
     }
     if (url.pathname.endsWith('/models')) {
@@ -62,7 +77,19 @@ async function startMockProvider() {
       return json(res, {
         choices: [{
           message: {
-            content: [
+            content: (locale === 'en' ? [
+              '## Simulated analysis',
+              '',
+              '- **Traffic**: Sunday requests reached 74k, **+12%** above the sample baseline.',
+              '- **Risk**: Worker latency is 124 ms, the clearest signal to follow up.',
+              '- **Suggestion**: keep current capacity and watch whether queue depth keeps rising.',
+              '',
+              'I also prepared a follow-up note. It will only be written after you confirm.',
+              '',
+              '```portal-actions',
+              JSON.stringify([{ action: 'create_note', title: 'DEMO · Follow up Worker latency', content: '## Follow-up\n\n- [ ] Recheck Worker p95 latency\n- [ ] Compare queue depth\n- [ ] Record the result\n\nSimulated data for screenshots only.', pinned: false }]),
+              '```',
+            ] : [
               '## 模拟分析结果',
               '',
               '- **流量**：周日请求量 74k，较样本基线 **+12%**。',
@@ -74,7 +101,7 @@ async function startMockProvider() {
               '```portal-actions',
               JSON.stringify([{ action: 'create_note', title: 'DEMO · 跟进 Worker 延迟', content: '## 跟进事项\n\n- [ ] 复查 Worker p95 延迟\n- [ ] 对照队列深度\n- [ ] 记录处理结果\n\n模拟数据，仅用于截图演示。', pinned: false }]),
               '```',
-            ].join('\n'),
+            ]).join('\n'),
           },
         }],
       });
@@ -86,11 +113,28 @@ async function startMockProvider() {
     server.once('error', () => server.listen(0, '127.0.0.1', resolve));
     server.listen(18887, '127.0.0.1', resolve);
   });
-  return { server, url: `http://127.0.0.1:${server.address().port}` };
+  return { server, url: `http://127.0.0.1:${server.address().port}`, setLocale: (value) => { locale = value; } };
 }
 
-function demoBookmarks(now) {
-  const rows = [
+function demoBookmarks(now, locale = 'zh') {
+  const rows = locale === 'en' ? [
+    ['Node.js Docs', 'https://nodejs.org/docs', ['Development', 'Runtime'], 'Node runtime reference', true],
+    ['MDN Web Docs', 'https://developer.mozilla.org/', ['Development', 'Frontend'], 'Web platform documentation', true],
+    ['GitHub', 'https://github.com/', ['Development', 'Code hosting'], 'Code and collaboration', true],
+    ['Docker Docs', 'https://docs.docker.com/', ['Operations', 'Containers'], 'Container runtime reference', true],
+    ['Kubernetes Docs', 'https://kubernetes.io/docs/', ['Operations', 'Orchestration'], 'Cluster operations reference', false],
+    ['Linux Kernel Docs', 'https://www.kernel.org/doc/html/latest/', ['Operations', 'Linux'], 'Kernel and system reference', false],
+    ['Grafana', 'https://grafana.com/docs/', ['Operations', 'Observability'], 'Metrics and dashboards', true],
+    ['Prometheus', 'https://prometheus.io/docs/', ['Operations', 'Observability'], 'Metrics collection and alerts', false],
+    ['OpenAI API Docs', 'https://platform.openai.com/docs', ['AI', 'API'], 'Model API reference', true],
+    ['Hugging Face', 'https://huggingface.co/', ['AI', 'Models'], 'Models and datasets', false],
+    ['arXiv', 'https://arxiv.org/', ['Reading', 'Papers'], 'Preprint papers', false],
+    ['Wikipedia', 'https://www.wikipedia.org/', ['Reading', 'Reference'], 'General reference', false],
+    ['Example Domain', 'https://example.org/', ['Life', 'Examples'], 'Reserved example domain', false],
+    ['IANA', 'https://www.iana.org/', ['Reading', 'Internet'], 'Protocols and number resources', false],
+    ['W3C', 'https://www.w3.org/', ['Development', 'Standards'], 'Web standards', false],
+    ['Old demo link', 'https://example.com/old-demo', ['Life'], 'Trash demo', false],
+  ] : [
     ['Node.js 文档', 'https://nodejs.org/docs', ['开发', '运行时'], 'Node 运行时参考', true],
     ['MDN Web Docs', 'https://developer.mozilla.org/', ['开发', '前端'], 'Web 平台文档', true],
     ['GitHub', 'https://github.com/', ['开发', '代码托管'], '代码与协作', true],
@@ -110,7 +154,7 @@ function demoBookmarks(now) {
   ];
   return {
     version: 0,
-    folders: [['开发'], ['运维'], ['AI'], ['阅读'], ['生活']],
+    folders: locale === 'en' ? [['Development'], ['Operations'], ['AI'], ['Reading'], ['Life']] : [['开发'], ['运维'], ['AI'], ['阅读'], ['生活']],
     items: rows.map(([title, url, pathParts, desc, star], index) => ({
       id: `demo-bookmark-${index + 1}`,
       title,
@@ -121,7 +165,7 @@ function demoBookmarks(now) {
       desc,
       star,
       added: now - index * 86400000,
-      deleted: title.startsWith('旧版') ? now - 3600000 : 0,
+      deleted: title.startsWith('旧版') || title.startsWith('Old demo') ? now - 3600000 : 0,
     })),
   };
 }
@@ -343,6 +387,99 @@ async function main() {
     await closeModal('#settingsHubModal');
     await page.locator('#widgetsContainer').getByText(/DEMO · Traffic trend/).first().waitFor();
     await shot('desktop-en.png');
+
+
+    // Replace simulated user content with English equivalents, then capture
+    // the full English feature set. Built-in UI is already in English; this
+    // proves no Chinese demo content leaks into the English screenshots.
+    const assertNoCjk = async (label) => {
+      const lines = await page.evaluate(() => [...new Set(
+        document.body.innerText.split('\n').map((line) => line.trim()).filter((line) => /[\u3400-\u9fff]/.test(line)),
+      )]);
+      assert.deepEqual(lines, [], `${label} still contains Chinese text: ${lines.join(' | ')}`);
+    };
+    mock.setLocale('en');
+    const bookmarkVersion = (await (await page.request.get(`${portalUrl}/api/bookmarks/version`)).json()).version;
+    const englishBookmarkData = demoBookmarks(Date.now(), 'en');
+    englishBookmarkData.version = bookmarkVersion;
+    const englishBookmarks = await page.request.put(`${portalUrl}/api/bookmarks`, { data: englishBookmarkData });
+    assert.ok(englishBookmarks.ok(), await englishBookmarks.text());
+    assert.ok((await page.request.delete(`${portalUrl}/api/clipboard?all=1`)).ok());
+    for (const text of [
+      'DEMO · docker compose ps',
+      'DEMO · Release checklist synced',
+      'DEMO · https://example.org/runbook',
+      'DEMO · Check Worker latency first tomorrow',
+    ]) {
+      assert.ok((await page.request.post(`${portalUrl}/api/clipboard`, { data: { text, from: 'Demo computer' } })).ok());
+    }
+    assert.ok((await page.request.get(`${portalUrl}/api/daily-news?q=${encodeURIComponent('今日热点新闻')}&refresh=1`)).ok());
+    await gotoHome();
+    await page.locator('#portalStatusSummary').getByText(/reachable/).first().waitFor({ timeout: 12000 });
+    await assertNoCjk('desktop-en');
+
+    await page.setViewportSize({ width: 1440, height: 1180 });
+    await switchPage('Workspace · Demo', '.grid-item[data-id=demo-tools]');
+    await page.locator('#widgetsContainer').getByText(/Demo news:/).first().waitFor({ timeout: 12000 });
+    await page.locator('#widgetsContainer').getByText('Node.js Docs').waitFor();
+    await assertNoCjk('workspace-en');
+    await shot('workspace-en.png');
+
+    await page.setViewportSize({ width: 1440, height: 1020 });
+    await switchPage('Operations · Demo', '.grid-item[data-id=demo-gateway]');
+    await page.locator('#widgetsContainer').getByText(/DEMO · Latency by service/).first().waitFor();
+    await assertNoCjk('operations-en');
+    await shot('operations-en.png');
+
+    await switchPage('Home · Demo', '.grid-item[data-id=demo-files]');
+    await page.setViewportSize({ width: 1440, height: 1120 });
+    await page.locator('#btnBookmarks').click();
+    await page.locator('dialog.bm-main').getByText('Node.js Docs').waitFor();
+    await assertNoCjk('bookmarks-en');
+    await shot('bookmarks-en.png');
+    await page.keyboard.press('Escape');
+
+    await page.setViewportSize({ width: 1440, height: 1020 });
+    await page.locator('.sticky-note[data-note-id=demo-note]').getByRole('button', { name: 'Hide note' }).click();
+    await page.locator('#btnAiAssistant').click();
+    page.once('dialog', (dialog) => dialog.accept());
+    await page.locator('#aiClearHistory').click();
+    await page.locator('#aiChatInput').fill('Summarize risk and create a follow-up note');
+    await page.locator('#aiChatForm button[type=submit]').click();
+    await page.locator('#aiMessages').getByText(/Simulated analysis/).waitFor({ timeout: 12000 });
+    await page.locator('#aiMessages').getByRole('button', { name: 'Execute', exact: true }).waitFor();
+    await page.locator('#aiMessages').evaluate((el) => { el.scrollTop = 0; });
+    await assertNoCjk('ai-assistant-en');
+    await shot('ai-assistant-en.png');
+    await page.locator('#aiWinClose').click();
+    await page.locator('#btnNoteCount').click();
+    await page.getByRole('button', { name: 'Restore: DEMO · Today' }).click();
+    await page.locator('.sticky-note[data-note-id=demo-note]').waitFor();
+
+    await page.setViewportSize({ width: 1440, height: 1180 });
+    await page.locator('#btnSettingsHub').click();
+    await page.locator('#btnWidgets').click();
+    await page.locator('#widgetsModal').getByText('Widget library').first().waitFor();
+    await assertNoCjk('widget-library-en');
+    await shot('widget-library-en.png');
+    await closeModal('#widgetsModal');
+
+    await page.locator('#btnSettingsHub').click();
+    await page.locator('#btnOptionalModules').click();
+    await page.locator('#modulesModal').getByText('Service connectivity').first().waitFor();
+    await assertNoCjk('optional-modules-en');
+    await shot('optional-modules-en.png');
+    await closeModal('#modulesModal');
+
+    await page.setViewportSize({ width: 1440, height: 1020 });
+    await page.locator('#btnLockQuick').click();
+    await page.locator('#iosLockScreen').waitFor({ state: 'visible' });
+    await assertNoCjk('lockscreen-en');
+    await shot('lockscreen-en.png');
+    for (const digit of '123456') {
+      await page.locator(`#iosLockScreen [data-key="${digit}"]`).click();
+    }
+    await page.locator('.grid-item[data-id=demo-files]').waitFor({ timeout: 12000 });
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(450);
