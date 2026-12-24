@@ -1,12 +1,12 @@
 {
   "name": "local-portal",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Configurable personal service portal with opt-in modules",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "test": "node --test test/*.test.js",
-    "test:browser": "node test/browser-smoke.cjs && node test/browser-notes.cjs && node test/browser-ai.cjs",
+    "test:browser": "node test/browser-smoke.cjs && node test/browser-notes.cjs && node test/browser-ai.cjs && node test/browser-i18n.cjs",
     "test:release": "node --test test/release-safety.test.js"
   },
   "private": true,

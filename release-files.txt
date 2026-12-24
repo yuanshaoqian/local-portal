@@ -7,6 +7,11 @@ SECURITY.md
 THIRD_PARTY_NOTICES.md
 ai-provider.js
 bookmarks-api.js
+docs/screenshots/desktop-en.png
+docs/screenshots/desktop-zh.png
+docs/screenshots/mobile-en.png
+docs/screenshots/settings-en.png
+examples/demo-config.json
 examples/modules.example.json
 licenses/feather.txt
 licenses/lucide.txt
@@ -19,7 +24,9 @@ public/bookmark-core.js
 public/bookmarks.css
 public/bookmarks.js
 public/config-merge.js
+public/i18n.js
 public/index.html
+public/locales-en.js
 public/lockscreen.js
 public/note-markdown.js
 public/portal-modules.js
@@ -37,9 +44,11 @@ test/ai-actions.test.js
 test/ai-provider.test.js
 test/bookmarks.test.js
 test/browser-ai.cjs
+test/browser-i18n.cjs
 test/browser-notes.cjs
 test/browser-smoke.cjs
 test/config-merge.test.js
+test/i18n.test.js
 test/note-markdown.test.js
 test/portal-modules.test.js
 test/portal-server.test.js

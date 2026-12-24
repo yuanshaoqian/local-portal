@@ -59,6 +59,7 @@ const MIME_TYPES = {
 
 const DEFAULT_CONFIG = {
   title: '我的本地服务中心',
+  uiLocale: 'zh-CN',
   searchEngine: 'bing',
   background: {
     mode: 'gradient', // 'bing' | 'custom' | 'gradient'

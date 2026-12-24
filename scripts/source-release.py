@@ -30,8 +30,16 @@ with ZipFile(buf,'w') as z:
         if typ!='blob' or mode not in ('100644','100755'):
             raise SystemExit('Non-regular source: '+n)
         b=git('cat-file','blob',oid)
-        try: text=b.decode('utf8')
-        except UnicodeError: raise SystemExit('Unexpected binary: '+n)
+        screenshots={'docs/screenshots/desktop-en.png','docs/screenshots/desktop-zh.png','docs/screenshots/settings-en.png','docs/screenshots/mobile-en.png'}
+        if n in screenshots:
+            import struct
+            if len(b)<33 or len(b)>2*1024*1024 or b[:8]!=bytes.fromhex('89504e470d0a1a0a') or b[12:16]!=b'IHDR':raise SystemExit('Invalid screenshot: '+n)
+            width,height=struct.unpack('>II',b[16:24])
+            if not (1<=width<=2048 and 1<=height<=2048):raise SystemExit('Screenshot dimensions invalid: '+n)
+            text=''
+        else:
+            try: text=b.decode('utf8')
+            except UnicodeError: raise SystemExit('Unexpected binary: '+n)
         # Fail on likely key material and real private-network literals; fixtures use loopback/reserved example domains.
         if re.search(r'-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----|(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[A-Z0-9]{16}|sk-[A-Za-z0-9_-]{20,})',text):
             raise SystemExit('Potential credential in '+n)

@@ -1,0 +1,564 @@
+{
+  "title": "Local Portal · DEMO",
+  "uiLocale": "zh-CN",
+  "searchEngine": "portal",
+  "background": {
+    "mode": "gradient",
+    "refreshMinutes": 0,
+    "blur": 0,
+    "dim": 0.1,
+    "bingIndex": 0,
+    "customImages": [],
+    "customIndex": 0,
+    "gradient": "linear-gradient(130deg, #071a30 0%, #163e55 52%, #28244d 100%)"
+  },
+  "items": [
+    {
+      "id": "demo-files",
+      "type": "service",
+      "name": "Documents",
+      "url": "https://example.org",
+      "iconType": "preset",
+      "iconValue": "folder",
+      "color": "#3b82f6",
+      "monitor": false,
+      "desc": "Demo shortcut"
+    },
+    {
+      "id": "demo-git",
+      "type": "service",
+      "name": "Code projects",
+      "url": "https://example.org",
+      "iconType": "preset",
+      "iconValue": "code",
+      "color": "#6366f1",
+      "monitor": false,
+      "desc": "Demo shortcut"
+    },
+    {
+      "id": "demo-db",
+      "type": "service",
+      "name": "Database",
+      "url": "https://example.org",
+      "iconType": "preset",
+      "iconValue": "database",
+      "color": "#14b8a6",
+      "monitor": false,
+      "desc": "Demo shortcut"
+    },
+    {
+      "id": "demo-monitor",
+      "type": "service",
+      "name": "Monitoring",
+      "url": "https://example.org",
+      "iconType": "preset",
+      "iconValue": "server",
+      "color": "#f59e0b",
+      "monitor": false,
+      "desc": "Demo shortcut"
+    },
+    {
+      "id": "demo-docs",
+      "type": "service",
+      "name": "Knowledge base",
+      "url": "https://example.org",
+      "iconType": "preset",
+      "iconValue": "book",
+      "color": "#a78bfa",
+      "monitor": false,
+      "desc": "Demo shortcut"
+    },
+    {
+      "id": "demo-web",
+      "type": "service",
+      "name": "Web tools",
+      "url": "https://example.org",
+      "iconType": "preset",
+      "iconValue": "globe",
+      "color": "transparent",
+      "monitor": false,
+      "desc": "Demo shortcut"
+    },
+    {
+      "id": "demo-folder",
+      "type": "folder",
+      "name": "Utilities",
+      "items": [
+        {
+          "id": "demo-utils1",
+          "type": "service",
+          "name": "Calculator",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "calculator",
+          "color": "#64748b",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-utils2",
+          "type": "service",
+          "name": "Console",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "terminal",
+          "color": "#2563eb",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "demo-home",
+      "name": "Home · Demo",
+      "items": [
+        {
+          "id": "demo-files",
+          "type": "service",
+          "name": "Documents",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "folder",
+          "color": "#3b82f6",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-git",
+          "type": "service",
+          "name": "Code projects",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "code",
+          "color": "#6366f1",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-db",
+          "type": "service",
+          "name": "Database",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "database",
+          "color": "#14b8a6",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-monitor",
+          "type": "service",
+          "name": "Monitoring",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "server",
+          "color": "#f59e0b",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-docs",
+          "type": "service",
+          "name": "Knowledge base",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "book",
+          "color": "#a78bfa",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-web",
+          "type": "service",
+          "name": "Web tools",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "globe",
+          "color": "transparent",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-folder",
+          "type": "folder",
+          "name": "Utilities",
+          "items": [
+            {
+              "id": "demo-utils1",
+              "type": "service",
+              "name": "Calculator",
+              "url": "https://example.org",
+              "iconType": "preset",
+              "iconValue": "calculator",
+              "color": "#64748b",
+              "monitor": false,
+              "desc": "Demo shortcut"
+            },
+            {
+              "id": "demo-utils2",
+              "type": "service",
+              "name": "Console",
+              "url": "https://example.org",
+              "iconType": "preset",
+              "iconValue": "terminal",
+              "color": "#2563eb",
+              "monitor": false,
+              "desc": "Demo shortcut"
+            }
+          ]
+        }
+      ],
+      "widgets": {
+        "enabled": [
+          "clock",
+          "cw-demo-availability",
+          "cw-demo-tasks",
+          "dp-demo-traffic",
+          "dp-demo-operations",
+          "notes"
+        ],
+        "layout": [
+          {
+            "id": "slot-clock",
+            "size": "1x1",
+            "items": [
+              "clock"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-cw-demo-availability",
+            "size": "1x1",
+            "items": [
+              "cw-demo-availability"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-cw-demo-tasks",
+            "size": "2x1",
+            "items": [
+              "cw-demo-tasks"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-dp-demo-traffic",
+            "size": "3x2",
+            "items": [
+              "dp-demo-traffic"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-dp-demo-operations",
+            "size": "4x2",
+            "items": [
+              "dp-demo-operations"
+            ],
+            "activeIndex": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo-workspace",
+      "name": "Workspace · Demo",
+      "items": [
+        {
+          "id": "demo-tools",
+          "type": "service",
+          "name": "Toolkit",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "wrench",
+          "color": "#0ea5e9",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        }
+      ],
+      "widgets": {
+        "enabled": [
+          "dp-demo-capacity",
+          "pomodoro"
+        ],
+        "layout": [
+          {
+            "id": "slot-dp-demo-capacity",
+            "size": "2x2",
+            "items": [
+              "dp-demo-capacity"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-pomodoro",
+            "size": "2x1",
+            "items": [
+              "pomodoro"
+            ],
+            "activeIndex": 0
+          }
+        ]
+      }
+    }
+  ],
+  "widgets": {
+    "enabled": [
+      "clock",
+      "cw-demo-availability",
+      "cw-demo-tasks",
+      "dp-demo-traffic",
+      "dp-demo-operations",
+      "notes"
+    ],
+    "layout": [
+      {
+        "id": "slot-clock",
+        "size": "1x1",
+        "items": [
+          "clock"
+        ],
+        "activeIndex": 0
+      },
+      {
+        "id": "slot-cw-demo-availability",
+        "size": "1x1",
+        "items": [
+          "cw-demo-availability"
+        ],
+        "activeIndex": 0
+      },
+      {
+        "id": "slot-cw-demo-tasks",
+        "size": "2x1",
+        "items": [
+          "cw-demo-tasks"
+        ],
+        "activeIndex": 0
+      },
+      {
+        "id": "slot-dp-demo-traffic",
+        "size": "3x2",
+        "items": [
+          "dp-demo-traffic"
+        ],
+        "activeIndex": 0
+      },
+      {
+        "id": "slot-dp-demo-operations",
+        "size": "4x2",
+        "items": [
+          "dp-demo-operations"
+        ],
+        "activeIndex": 0
+      }
+    ],
+    "stickyNotes": [
+      {
+        "id": "demo-note",
+        "pageId": "demo-home",
+        "title": "DEMO · Today",
+        "content": "## Sample checklist\n\n- [x] Review dashboard\n- [ ] Update documentation\n- [ ] Check test report\n\n**All values are simulated.**",
+        "preview": true,
+        "x": 1035,
+        "y": 560,
+        "width": 320,
+        "height": 260,
+        "pinned": true,
+        "hidden": false,
+        "tintIndex": 2
+      }
+    ],
+    "customWidgets": [
+      {
+        "id": "cw-demo-tasks",
+        "title": "DEMO · Tasks today",
+        "display": "card",
+        "kind": "html",
+        "size": "2x1",
+        "source": "<!doctype html><html><body style=\"margin:0;background:transparent;font:13px system-ui;color:#e2e8f0\"><div style=\"padding:10px\"><div style=\"font-size:32px;font-weight:700;color:#7dd3fc\">24</div><p style=\"margin:4px 0\">18 completed · 6 pending</p><div style=\"height:7px;border-radius:10px;background:#334155\"><div style=\"height:7px;width:75%;background:#38bdf8;border-radius:10px\"></div></div></div></body></html>"
+      },
+      {
+        "id": "cw-demo-availability",
+        "title": "DEMO · Uptime",
+        "display": "card",
+        "kind": "html",
+        "size": "1x1",
+        "source": "<!doctype html><html><body style=\"margin:0;background:transparent;color:#e2e8f0;font:13px system-ui\"><div style=\"padding:8px\"><div style=\"font-size:24px;font-weight:700;color:#86efac\">99.5%</div><p style=\"margin:6px 0\">Availability</p><span style=\"font-size:11px;color:#94a3b8\">Sample only</span></div></body></html>"
+      }
+    ],
+    "dataPlugins": [
+      {
+        "id": "dp-demo-traffic",
+        "title": "DEMO · Traffic trend",
+        "type": "chart",
+        "chartType": "line",
+        "size": "3x2",
+        "refreshSec": 0,
+        "allowAI": false,
+        "inlineData": {
+          "title": "DEMO · Traffic trend",
+          "labels": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "series": [
+            {
+              "name": "Requests",
+              "data": [
+                32,
+                48,
+                42,
+                68,
+                59,
+                82,
+                74
+              ]
+            },
+            {
+              "name": "Success",
+              "data": [
+                30,
+                42,
+                39,
+                61,
+                55,
+                78,
+                70
+              ]
+            }
+          ],
+          "kpi": {
+            "value": 74,
+            "unit": "k",
+            "delta": "+12% sample"
+          }
+        }
+      },
+      {
+        "id": "dp-demo-operations",
+        "title": "DEMO · Service inventory",
+        "type": "report",
+        "chartType": "table",
+        "size": "4x2",
+        "refreshSec": 0,
+        "allowAI": false,
+        "inlineData": {
+          "title": "DEMO · Service inventory",
+          "columns": [
+            "Service",
+            "Status",
+            "CPU",
+            "Latency"
+          ],
+          "rows": [
+            [
+              "Gateway",
+              "Online",
+              "24%",
+              "18 ms"
+            ],
+            [
+              "Collector",
+              "Online",
+              "38%",
+              "23 ms"
+            ],
+            [
+              "Search",
+              "Online",
+              "31%",
+              "32 ms"
+            ],
+            [
+              "Worker",
+              "Warning",
+              "68%",
+              "91 ms"
+            ],
+            [
+              "Archive",
+              "Online",
+              "17%",
+              "14 ms"
+            ],
+            [
+              "Scheduler",
+              "Online",
+              "21%",
+              "20 ms"
+            ],
+            [
+              "Notepad",
+              "Online",
+              "9%",
+              "12 ms"
+            ],
+            [
+              "Queue",
+              "Online",
+              "42%",
+              "38 ms"
+            ],
+            [
+              "Analytics",
+              "Warning",
+              "72%",
+              "108 ms"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "dp-demo-capacity",
+        "title": "DEMO · Storage capacity",
+        "type": "chart",
+        "chartType": "donut",
+        "size": "2x2",
+        "refreshSec": 0,
+        "allowAI": false,
+        "inlineData": {
+          "labels": [
+            "Used",
+            "Available"
+          ],
+          "series": [
+            {
+              "name": "Capacity",
+              "data": [
+                63,
+                37
+              ]
+            }
+          ],
+          "kpi": {
+            "value": 63,
+            "unit": "%",
+            "delta": "Sample only"
+          }
+        }
+      }
+    ],
+    "notesContent": "",
+    "newsWidgetInitialized": true,
+    "filesWidgetInitialized": true,
+    "clipboardWidgetInitialized": true,
+    "calcIconInitialized": true
+  },
+  "modules": [],
+  "ai": {
+    "url": "",
+    "apiKey": "",
+    "model": "",
+    "mode": "openai"
+  },
+  "updatedAt": 0
+}

@@ -20,6 +20,7 @@ function validateConfig(cfg){
     throw new PortalStorageError('配置缺少桌面数据',400);
   for(const name of ['items','pages','modules'])if(name in cfg&&!Array.isArray(cfg[name]))throw new PortalStorageError('配置字段无效：'+name,400);
   for(const name of ['widgets','ai','background'])if(name in cfg&&!plain(cfg[name]))throw new PortalStorageError('配置字段无效：'+name,400);
+  if('uiLocale' in cfg&&!['zh-CN','en'].includes(cfg.uiLocale))throw new PortalStorageError('Unsupported interface language',400);
   if('updatedAt' in cfg&&(!Number.isSafeInteger(cfg.updatedAt)||cfg.updatedAt<0))throw new PortalStorageError('配置版本无效',400);
   if(cfg.widgets?.dataPlugins!==undefined&&(!Array.isArray(cfg.widgets.dataPlugins)||cfg.widgets.dataPlugins.some(x=>!plain(x))))throw new PortalStorageError('数据插件结构无效',400);
   validateTree(cfg);

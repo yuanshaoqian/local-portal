@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>本地服务统一入口</title>
-  <link rel="stylesheet" href="/styles.css?v=50" />
+  <title data-i18n="本地服务统一入口">本地服务统一入口</title>
+  <link rel="stylesheet" href="/styles.css?v=51" />
   <link rel="stylesheet" href="/bookmarks.css?v=1" />
   <!-- Auth gate: this inline rule lives in <head>, so it is effective BEFORE
        the browser's first paint. Every body child stays hidden until
@@ -30,8 +30,8 @@
     <header class="top-bar">
       <div class="brand">
         <div class="brand-dot"></div>
-        <h1 id="portalTitle" class="portal-title" title="点击切换页面或场景">本地服务中心</h1>
-        <button type="button" id="btnPageSwitcher" class="page-switcher-btn glass-btn" title="切换页面 / 场景">
+        <h1 id="portalTitle" class="portal-title" title="点击切换页面或场景" data-i18n-title="点击切换页面或场景">本地服务中心</h1>
+        <button type="button" id="btnPageSwitcher" class="page-switcher-btn glass-btn" title="切换页面 / 场景" data-i18n-title="切换页面 / 场景">
           <span id="currentPageName">主桌面</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -41,42 +41,42 @@
       <!-- Omni Search -->
       <section class="search-section">
         <div class="search-box glass-panel">
-          <select id="searchEngine" class="search-engine" title="切换搜索引擎">
-            <option value="portal">站内搜索</option>
+          <select id="searchEngine" class="search-engine" title="切换搜索引擎" data-i18n-title="切换搜索引擎">
+            <option value="portal" data-i18n="站内搜索">站内搜索</option>
             <option value="bing">Bing</option>
             <option value="google">Google</option>
-            <option value="baidu">百度</option>
+            <option value="baidu" data-i18n="百度">百度</option>
             <option value="github">GitHub</option>
           </select>
-          <input id="searchInput" type="text" class="search-input" placeholder="搜索书签、服务或报表指标..." autocomplete="off" />
-          <button id="searchClear" class="search-clear hidden" title="清空">✕</button>
+          <input id="searchInput" type="text" class="search-input" placeholder="搜索书签、服务或报表指标..." autocomplete="off"  data-i18n-placeholder="搜索书签、服务或报表指标..."/>
+          <button id="searchClear" class="search-clear hidden" title="清空" data-i18n-title="清空">✕</button>
         </div>
         <div id="omniSearchResults" class="omni-results glass-panel hidden"></div>
       </section>
       <div class="top-actions">
-        <button type="button" id="btnBookmarks" class="icon-action-btn glass-btn" title="书签中心" aria-label="书签中心">
+        <button type="button" id="btnBookmarks" class="icon-action-btn glass-btn" title="书签中心" aria-label="书签中心" data-i18n-title="书签中心" data-i18n-aria-label="书签中心">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17l-6-4-6 4z"/></svg>
         </button>
-        <button id="btnNextBg" class="icon-action-btn glass-btn" title="换一张背景" aria-label="换一张背景">
+        <button id="btnNextBg" class="icon-action-btn glass-btn" title="换一张背景" aria-label="换一张背景" data-i18n-title="换一张背景" data-i18n-aria-label="换一张背景">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
         </button>
-        <button id="btnAiAssistant" class="icon-action-btn glass-btn" title="AI 助手" aria-label="AI 助手">
+        <button id="btnAiAssistant" class="icon-action-btn glass-btn" title="AI 助手" aria-label="AI 助手" data-i18n-title="AI 助手" data-i18n-aria-label="AI 助手">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>
         </button>
-        <button type="button" id="btnNoteCount" class="icon-action-btn glass-btn note-count-btn" title="便签管理" aria-label="便签管理" aria-controls="notePopover" aria-expanded="false" hidden>
+        <button type="button" id="btnNoteCount" class="icon-action-btn glass-btn note-count-btn" title="便签管理" aria-label="便签管理" aria-controls="notePopover" aria-expanded="false" hidden data-i18n-title="便签管理" data-i18n-aria-label="便签管理">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h14a2 2 0 0 1 2 2v8l-8 8H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M13 21v-6a2 2 0 0 1 2-2h6"/></svg>
           <span id="noteCountValue">0</span>
         </button>
-        <button id="btnSettingsHub" class="icon-action-btn glass-btn" title="管理与设置" aria-label="管理与设置">
+        <button id="btnSettingsHub" class="icon-action-btn glass-btn" title="管理与设置" aria-label="管理与设置" data-i18n-title="管理与设置" data-i18n-aria-label="管理与设置">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
-        <button id="btnLockQuick" class="icon-action-btn glass-btn" title="立即锁定" aria-label="立即锁定">
+        <button id="btnLockQuick" class="icon-action-btn glass-btn" title="立即锁定" aria-label="立即锁定" data-i18n-title="立即锁定" data-i18n-aria-label="立即锁定">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         </button>
       </div>
     </header>
 
-    <section id="portalStatusSummary" class="portal-module-summary glass-panel" hidden aria-label="服务状态摘要"></section>
+    <section id="portalStatusSummary" class="portal-module-summary glass-panel" hidden aria-label="服务状态摘要" data-i18n-aria-label="服务状态摘要"></section>
     <!-- Desktop Widgets Area -->
     <section id="widgetsContainer" class="widgets-grid"></section>
 
@@ -95,7 +95,7 @@
 
   <!-- Desktop Free-Floating Sticky Notes Layer -->
   <div id="stickyNotesRoot"></div>
-  <div id="notePopover" class="portal-note-popover glass-panel" role="region" aria-label="便签管理" hidden></div>
+  <div id="notePopover" class="portal-note-popover glass-panel" role="region" aria-label="便签管理" hidden data-i18n-aria-label="便签管理"></div>
 
   <!-- Floating Modal Container -->
   <div id="floatingToolsRoot"></div>
@@ -105,75 +105,81 @@
     <!-- Unified Settings Hub Modal -->
     <div id="settingsHubModal" class="modal glass-modal hidden">
       <div class="modal-header">
-        <h2>管理与设置</h2>
+        <h2><span data-i18n="管理与设置">管理与设置</span></h2>
         <button class="modal-close" data-close>&times;</button>
       </div>
       <div class="modal-body">
+        <div class="portal-language-setting">
+          <label for="portalLanguage" id="portalLanguageLabel"><span data-i18n="界面语言">界面语言</span></label>
+          <select id="portalLanguage" aria-labelledby="portalLanguageLabel"><option value="zh-CN">简体中文</option><option value="en">English</option></select>
+          <small><span data-i18n="只切换界面文字，不会翻译你的便签、服务名称或书签。">只切换界面文字，不会翻译你的便签、服务名称或书签。</span></small>
+          <button type="button" class="btn glass-btn" id="portalLanguageSave"><span data-i18n="保存">保存</span></button>
+        </div>
         <div class="hub-grid">
           <button type="button" id="btnAddService" class="hub-card">
             <span class="hub-icon">＋</span>
-            <span class="hub-title">添加服务</span>
-            <span class="hub-sub">新增本地链接与图标</span>
+            <span class="hub-title"><span data-i18n="添加服务">添加服务</span></span>
+            <span class="hub-sub"><span data-i18n="新增本地链接与图标">新增本地链接与图标</span></span>
           </button>
           <button type="button" id="btnAddFolder" class="hub-card">
             <span class="hub-icon">📁</span>
-            <span class="hub-title">新建文件夹</span>
-            <span class="hub-sub">iOS 6 经典抽屉分类</span>
+            <span class="hub-title"><span data-i18n="新建文件夹">新建文件夹</span></span>
+            <span class="hub-sub"><span data-i18n="iOS 6 经典抽屉分类">iOS 6 经典抽屉分类</span></span>
           </button>
           <button type="button" id="btnEditMode" class="hub-card">
             <span class="hub-icon">✏️</span>
-            <span class="hub-title" id="hubEditTitle">编辑模式</span>
-            <span class="hub-sub" id="hubEditSub">开启后可修改/删除项</span>
+            <span class="hub-title" id="hubEditTitle" data-i18n="编辑模式">编辑模式</span>
+            <span class="hub-sub" id="hubEditSub" data-i18n="开启后可修改/删除项">开启后可修改/删除项</span>
           </button>
           <button type="button" id="btnWidgets" class="hub-card">
             <span class="hub-icon">🧩</span>
-            <span class="hub-title">组件中心</span>
-            <span class="hub-sub">内置与自定义组件</span>
+            <span class="hub-title"><span data-i18n="组件中心">组件中心</span></span>
+            <span class="hub-sub"><span data-i18n="内置与自定义组件">内置与自定义组件</span></span>
           </button>
-          <button type="button" id="btnOptionalModules" class="hub-card"><span class="hub-icon">⚙️</span><span class="hub-title">可选模块</span><span class="hub-sub">状态摘要、资讯、AI 上下文</span></button>
+          <button type="button" id="btnOptionalModules" class="hub-card"><span class="hub-icon">⚙️</span><span class="hub-title"><span data-i18n="可选模块">可选模块</span></span><span class="hub-sub"><span data-i18n="状态摘要、资讯、AI 上下文">状态摘要、资讯、AI 上下文</span></span></button>
           <button type="button" id="btnBgSettings" class="hub-card">
             <span class="hub-icon">🖼️</span>
-            <span class="hub-title">背景设置</span>
-            <span class="hub-sub">Bing 每日 / 自定义壁纸</span>
+            <span class="hub-title"><span data-i18n="背景设置">背景设置</span></span>
+            <span class="hub-sub"><span data-i18n="Bing 每日 / 自定义壁纸">Bing 每日 / 自定义壁纸</span></span>
           </button>
           <button type="button" id="btnAiSettings" class="hub-card">
             <span class="hub-icon">🤖</span>
-            <span class="hub-title">AI 助手设置</span>
-            <span class="hub-sub">接口链接 / 模型 / Key</span>
+            <span class="hub-title"><span data-i18n="AI 助手设置">AI 助手设置</span></span>
+            <span class="hub-sub"><span data-i18n="接口链接 / 模型 / Key">接口链接 / 模型 / Key</span></span>
           </button>
           <button type="button" id="btnLockSettings" class="hub-card">
             <span class="hub-icon">🔒</span>
-            <span class="hub-title">锁屏与密码</span>
-            <span class="hub-sub">立即锁定 / 修改密码</span>
+            <span class="hub-title"><span data-i18n="锁屏与密码">锁屏与密码</span></span>
+            <span class="hub-sub"><span data-i18n="立即锁定 / 修改密码">立即锁定 / 修改密码</span></span>
           </button>
         </div>
       </div>
     </div>
 
-    <div id="modulesModal" class="modal glass-modal hidden"><div class="modal-header"><h2>可选模块</h2><button class="modal-close" data-close>&times;</button></div>
+    <div id="modulesModal" class="modal glass-modal hidden"><div class="modal-header"><h2><span data-i18n="可选模块">可选模块</span></h2><button class="modal-close" data-close>&times;</button></div>
       <form id="modulesForm" class="modal-body"><div id="moduleOptions"></div><div id="moduleError" role="alert" class="module-error"></div>
-        <div class="modal-footer"><div class="spacer"></div><button type="button" class="btn glass-btn" data-close>取消</button><button type="submit" class="btn btn-primary">保存模块配置</button></div></form></div>
+        <div class="modal-footer"><div class="spacer"></div><button type="button" class="btn glass-btn" data-close><span data-i18n="取消">取消</span></button><button type="submit" class="btn btn-primary"><span data-i18n="保存模块配置">保存模块配置</span></button></div></form></div>
 
     <!-- Lock & Passcode Modal -->
     <div id="lockSettingsModal" class="modal glass-modal hidden">
       <div class="modal-header">
-        <h2>锁屏与密码</h2>
+        <h2><span data-i18n="锁屏与密码">锁屏与密码</span></h2>
         <button class="modal-close" data-close>&times;</button>
       </div>
       <form id="lockSettingsForm" class="modal-body">
         <div class="form-row">
-          <label>当前密码</label>
-          <input id="oldPinInput" type="password" inputmode="numeric" maxlength="6" required placeholder="输入当前 4-6 位数字密码" />
+          <label><span data-i18n="当前密码">当前密码</span></label>
+          <input id="oldPinInput" type="password" inputmode="numeric" maxlength="6" required placeholder="输入当前 4-6 位数字密码"  data-i18n-placeholder="输入当前 4-6 位数字密码"/>
         </div>
         <div class="form-row">
-          <label>新密码 (4-6 位数字)</label>
-          <input id="newPinInput" type="password" inputmode="numeric" maxlength="6" required placeholder="输入新数字密码" />
+          <label><span data-i18n="新密码 (4-6 位数字)">新密码 (4-6 位数字)</span></label>
+          <input id="newPinInput" type="password" inputmode="numeric" maxlength="6" required placeholder="输入新数字密码"  data-i18n-placeholder="输入新数字密码"/>
         </div>
         <div class="modal-footer">
-          <button type="button" id="btnLockNow" class="btn glass-btn">🔒 立即锁定</button>
+          <button type="button" id="btnLockNow" class="btn glass-btn"><span data-i18n="🔒 立即锁定">🔒 立即锁定</span></button>
           <div class="spacer"></div>
-          <button type="button" class="btn glass-btn" data-close>取消</button>
-          <button type="submit" class="btn btn-primary">修改密码</button>
+          <button type="button" class="btn glass-btn" data-close><span data-i18n="取消">取消</span></button>
+          <button type="submit" class="btn btn-primary"><span data-i18n="修改密码">修改密码</span></button>
         </div>
       </form>
     </div>
@@ -181,42 +187,42 @@
     <!-- AI Settings Modal -->
     <div id="aiConfigModal" class="modal glass-modal hidden">
       <div class="modal-header">
-        <h2>AI 助手设置</h2>
+        <h2><span data-i18n="AI 助手设置">AI 助手设置</span></h2>
         <button class="modal-close" data-close>&times;</button>
       </div>
       <form id="aiConfigForm" class="modal-body">
         <div class="form-row">
-          <label>接口链接 URL <small>(支持 {host}，如 OpenAI 兼容地址或 n8n Webhook)</small></label>
+          <label><span data-i18n="接口链接 URL">接口链接 URL</span> <small><span data-i18n="(支持 {host}，如 OpenAI 兼容地址或 n8n Webhook)">(支持 {host}，如 OpenAI 兼容地址或 n8n Webhook)</span></small></label>
           <input id="hubAiUrl" type="text" placeholder="http://{host}:11434/v1/chat/completions" />
         </div>
         <div class="form-row two-col">
           <div>
-            <label>接口模式</label>
+            <label><span data-i18n="接口模式">接口模式</span></label>
             <select id="hubAiMode">
-              <option value="openai">OpenAI 兼容</option>
+              <option value="openai" data-i18n="OpenAI 兼容">OpenAI 兼容</option>
               <option value="webhook">n8n / Webhook</option>
             </select>
           </div>
           <div>
-            <label>模型名称</label>
-            <input id="hubAiModel" type="text" list="hubAiModelList" placeholder="gpt-4o-mini" /><datalist id="hubAiModelList"></datalist><button type="button" id="hubAiModels" class="btn glass-btn" style="margin-top:6px">获取已保存接口模型</button>
+            <label><span data-i18n="模型名称">模型名称</span></label>
+            <input id="hubAiModel" type="text" list="hubAiModelList" placeholder="gpt-4o-mini" /><datalist id="hubAiModelList"></datalist><button type="button" id="hubAiModels" class="btn glass-btn" style="margin-top:6px"><span data-i18n="获取已保存接口模型">获取已保存接口模型</span></button>
           </div>
         </div>
         <div class="form-row">
-          <label>API Key <small>(本地服务或无鉴权可留空)</small></label>
-          <input id="hubAiKey" type="password" autocomplete="new-password" placeholder="留空保留已配置密钥" /><label><input id="hubAiClearKey" type="checkbox" /> 清除已保存的 API Key</label>
+          <label>API Key <small><span data-i18n="(本地服务或无鉴权可留空)">(本地服务或无鉴权可留空)</span></small></label>
+          <input id="hubAiKey" type="password" autocomplete="new-password" placeholder="留空保留已配置密钥"  data-i18n-placeholder="留空保留已配置密钥"/><label><input id="hubAiClearKey" type="checkbox" /> <span data-i18n="清除已保存的 API Key">清除已保存的 API Key</span></label>
         </div>
         <div class="form-row two-col">
-          <div><label for="hubAiTemperature">温度（可选）</label><input type="number" id="hubAiTemperature" min="0" max="2" step="0.1" placeholder="由模型决定"></div>
-          <div><label for="hubAiMaxTokens">最大输出 token（可选）</label><input type="number" id="hubAiMaxTokens" min="1" max="32768" step="1" placeholder="由模型决定"></div>
+          <div><label for="hubAiTemperature"><span data-i18n="温度（可选）">温度（可选）</span></label><input type="number" id="hubAiTemperature" min="0" max="2" step="0.1" placeholder="由模型决定" data-i18n-placeholder="由模型决定"></div>
+          <div><label for="hubAiMaxTokens"><span data-i18n="最大输出 token（可选）">最大输出 token（可选）</span></label><input type="number" id="hubAiMaxTokens" min="1" max="32768" step="1" placeholder="由模型决定" data-i18n-placeholder="由模型决定"></div>
         </div>
-        <div class="form-row"><label for="hubAiTokenParameter">输出 token 参数</label><select id="hubAiTokenParameter"><option value="max_completion_tokens">max_completion_tokens（新接口）</option><option value="max_tokens">max_tokens（兼容旧接口）</option></select></div>
-        <div class="form-row"><small>连接测试仅使用已保存的配置，发送固定测试语句，不附带门户数据或聊天内容。</small><span id="hubAiTestStatus" role="status"></span></div>
+        <div class="form-row"><label for="hubAiTokenParameter"><span data-i18n="输出 token 参数">输出 token 参数</span></label><select id="hubAiTokenParameter"><option value="max_completion_tokens" data-i18n="max_completion_tokens（新接口）">max_completion_tokens（新接口）</option><option value="max_tokens" data-i18n="max_tokens（兼容旧接口）">max_tokens（兼容旧接口）</option></select></div>
+        <div class="form-row"><small><span data-i18n="连接测试仅使用已保存的配置，发送固定测试语句，不附带门户数据或聊天内容。">连接测试仅使用已保存的配置，发送固定测试语句，不附带门户数据或聊天内容。</span></small><span id="hubAiTestStatus" role="status"></span></div>
         <div class="modal-footer">
-          <button type="button" id="hubAiTest" class="btn glass-btn">测试已保存接口</button>
+          <button type="button" id="hubAiTest" class="btn glass-btn"><span data-i18n="测试已保存接口">测试已保存接口</span></button>
           <div class="spacer"></div>
-          <button type="button" class="btn glass-btn" data-close>取消</button>
-          <button type="submit" class="btn btn-primary">保存配置</button>
+          <button type="button" class="btn glass-btn" data-close><span data-i18n="取消">取消</span></button>
+          <button type="submit" class="btn btn-primary"><span data-i18n="保存配置">保存配置</span></button>
         </div>
       </form>
     </div>
@@ -224,63 +230,63 @@
     <!-- Service Modal -->
     <div id="serviceModal" class="modal glass-modal hidden">
       <div class="modal-header">
-        <h2 id="serviceModalTitle">添加本地服务</h2>
+        <h2 id="serviceModalTitle"><span data-i18n="添加本地服务">添加本地服务</span></h2>
         <button class="modal-close" data-close>&times;</button>
       </div>
       <form id="serviceForm" class="modal-body">
         <input type="hidden" id="svcId" />
         <input type="hidden" id="svcFolderId" />
         <div class="form-row">
-          <label>服务名称</label>
-          <input id="svcName" type="text" required placeholder="例如：n8n 自动化" />
+          <label><span data-i18n="服务名称">服务名称</span></label>
+          <input id="svcName" type="text" required placeholder="例如：n8n 自动化"  data-i18n-placeholder="例如：n8n 自动化"/>
         </div>
         <div class="form-row">
-          <label>服务链接 <small>(支持 {host} 自动匹配当前访问 IP)</small></label>
-          <input id="svcUrl" type="text" required placeholder="https://example.org 或 http://{host}:8080" />
+          <label><span data-i18n="服务链接">服务链接</span> <small><span data-i18n="(支持 {host} 自动匹配当前访问 IP)">(支持 {host} 自动匹配当前访问 IP)</span></small></label>
+          <input id="svcUrl" type="text" required placeholder="https://example.org 或 http://{host}:8080"  data-i18n-placeholder="https://example.org 或 http://{host}:8080"/>
         </div>
-        <div class="form-row" id="svcMonitorRow"><label><input type="checkbox" id="svcMonitor" /> 启用端口连通检测</label></div>
+        <div class="form-row" id="svcMonitorRow"><label><input type="checkbox" id="svcMonitor" /> <span data-i18n="启用端口连通检测">启用端口连通检测</span></label></div>
         <div class="form-row">
-          <label>描述 (可选)</label>
-          <input id="svcDesc" type="text" placeholder="简短备注" />
+          <label><span data-i18n="描述 (可选)">描述 (可选)</span></label>
+          <input id="svcDesc" type="text" placeholder="简短备注"  data-i18n-placeholder="简短备注"/>
         </div>
         <div class="form-row">
-          <label>所属位置</label>
+          <label><span data-i18n="所属位置">所属位置</span></label>
           <select id="svcTargetFolder"></select>
         </div>
         <div class="form-row">
-          <label>图标类型</label>
+          <label><span data-i18n="图标类型">图标类型</span></label>
           <div class="tab-pills" id="iconTypeTabs">
-            <button type="button" class="pill active" data-icontype="preset">内置图标</button>
-            <button type="button" class="pill" data-icontype="emoji">Emoji / 文字</button>
-            <button type="button" class="pill" data-icontype="url">图片 URL</button>
-            <button type="button" class="pill" data-icontype="upload">本地上传</button>
+            <button type="button" class="pill active" data-icontype="preset"><span data-i18n="内置图标">内置图标</span></button>
+            <button type="button" class="pill" data-icontype="emoji"><span data-i18n="Emoji / 文字">Emoji / 文字</span></button>
+            <button type="button" class="pill" data-icontype="url"><span data-i18n="图片 URL">图片 URL</span></button>
+            <button type="button" class="pill" data-icontype="upload"><span data-i18n="本地上传">本地上传</span></button>
           </div>
         </div>
         <div id="iconPresetPanel" class="icon-panel">
           <div id="presetIconGrid" class="preset-icon-grid"></div>
         </div>
         <div id="iconEmojiPanel" class="icon-panel hidden">
-          <input id="svcEmojiInput" type="text" maxlength="4" placeholder="输入 Emoji 或 1-2 个字符，例如 🚀" />
+          <input id="svcEmojiInput" type="text" maxlength="4" placeholder="输入 Emoji 或 1-2 个字符，例如 🚀"  data-i18n-placeholder="输入 Emoji 或 1-2 个字符，例如 🚀"/>
         </div>
         <div id="iconUrlPanel" class="icon-panel hidden">
-          <input id="svcIconUrl" type="text" placeholder="https://... 或 /uploads/icons/..." />
+          <input id="svcIconUrl" type="text" placeholder="https://... 或 /uploads/icons/..."  data-i18n-placeholder="https://... 或 /uploads/icons/..."/>
         </div>
         <div id="iconUploadPanel" class="icon-panel hidden">
           <input id="svcIconFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/x-icon,image/vnd.microsoft.icon,.ico" />
           <div id="svcIconUploadPreview" class="upload-preview"></div>
         </div>
         <div class="form-row">
-          <label>图标底色</label>
+          <label><span data-i18n="图标底色">图标底色</span></label>
           <div class="color-row">
-            <input id="svcColor" type="color" value="#3b82f6" aria-label="自定义图标底色" />
+            <input id="svcColor" type="color" value="#3b82f6" aria-label="自定义图标底色"  data-i18n-aria-label="自定义图标底色"/>
             <div class="color-swatches" id="colorSwatches"></div>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" id="btnDeleteService" class="btn btn-danger hidden">删除服务</button>
+          <button type="button" id="btnDeleteService" class="btn btn-danger hidden"><span data-i18n="删除服务">删除服务</span></button>
           <div class="spacer"></div>
-          <button type="button" class="btn glass-btn" data-close>取消</button>
-          <button type="submit" class="btn btn-primary">保存</button>
+          <button type="button" class="btn glass-btn" data-close><span data-i18n="取消">取消</span></button>
+          <button type="submit" class="btn btn-primary"><span data-i18n="保存">保存</span></button>
         </div>
       </form>
     </div>
@@ -288,20 +294,20 @@
     <!-- Folder Modal -->
     <div id="folderModal" class="modal glass-modal hidden">
       <div class="modal-header">
-        <h2 id="folderModalTitle">新建文件夹</h2>
+        <h2 id="folderModalTitle"><span data-i18n="新建文件夹">新建文件夹</span></h2>
         <button class="modal-close" data-close>&times;</button>
       </div>
       <form id="folderForm" class="modal-body">
         <input type="hidden" id="fldId" />
         <div class="form-row">
-          <label>文件夹名称</label>
-          <input id="fldName" type="text" required placeholder="例如：开发工具、家庭影音" />
+          <label><span data-i18n="文件夹名称">文件夹名称</span></label>
+          <input id="fldName" type="text" required placeholder="例如：开发工具、家庭影音"  data-i18n-placeholder="例如：开发工具、家庭影音"/>
         </div>
         <div class="modal-footer">
-          <button type="button" id="btnDeleteFolder" class="btn btn-danger hidden">解散文件夹</button>
+          <button type="button" id="btnDeleteFolder" class="btn btn-danger hidden"><span data-i18n="解散文件夹">解散文件夹</span></button>
           <div class="spacer"></div>
-          <button type="button" class="btn glass-btn" data-close>取消</button>
-          <button type="submit" class="btn btn-primary">保存</button>
+          <button type="button" class="btn glass-btn" data-close><span data-i18n="取消">取消</span></button>
+          <button type="submit" class="btn btn-primary"><span data-i18n="保存">保存</span></button>
         </div>
       </form>
     </div>
@@ -309,31 +315,31 @@
     <!-- Background Settings Modal -->
     <div id="bgModal" class="modal glass-modal hidden">
       <div class="modal-header">
-        <h2>背景与定时刷新设置</h2>
+        <h2><span data-i18n="背景与定时刷新设置">背景与定时刷新设置</span></h2>
         <button class="modal-close" data-close>&times;</button>
       </div>
       <div class="modal-body">
         <div class="form-row">
-          <label>背景来源</label>
+          <label><span data-i18n="背景来源">背景来源</span></label>
           <div class="tab-pills" id="bgModeTabs">
-            <button type="button" class="pill active" data-bgmode="bing">Bing 每日推荐</button>
-            <button type="button" class="pill" data-bgmode="custom">自定义图片</button>
-            <button type="button" class="pill" data-bgmode="gradient">纯色/渐变</button>
+            <button type="button" class="pill active" data-bgmode="bing"><span data-i18n="Bing 每日推荐">Bing 每日推荐</span></button>
+            <button type="button" class="pill" data-bgmode="custom"><span data-i18n="自定义图片">自定义图片</span></button>
+            <button type="button" class="pill" data-bgmode="gradient"><span data-i18n="纯色/渐变">纯色/渐变</span></button>
           </div>
         </div>
         <div id="bgBingInfo" class="bg-subpanel">
-          <p class="hint-text">自动拉取最近 8 天 Bing 每日高清壁纸，支持定时自动轮播。</p>
+          <p class="hint-text"><span data-i18n="自动拉取最近 8 天 Bing 每日高清壁纸，支持定时自动轮播。">自动拉取最近 8 天 Bing 每日高清壁纸，支持定时自动轮播。</span></p>
           <div id="bingGallery" class="bg-thumb-grid"></div>
         </div>
         <div id="bgCustomInfo" class="bg-subpanel hidden">
           <div class="custom-bg-actions">
             <label class="btn btn-primary file-btn">
-              上传本地图片
+              <span data-i18n="上传本地图片">上传本地图片</span>
               <input id="bgFileInput" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/x-icon,image/vnd.microsoft.icon,.ico" multiple hidden />
             </label>
             <div class="inline-url-add">
-              <input id="bgUrlInput" type="text" placeholder="或输入图片 URL (https://...)" />
-              <button type="button" id="btnAddBgUrl" class="btn glass-btn">添加</button>
+              <input id="bgUrlInput" type="text" placeholder="或输入图片 URL (https://...)"  data-i18n-placeholder="或输入图片 URL (https://...)"/>
+              <button type="button" id="btnAddBgUrl" class="btn glass-btn"><span data-i18n="添加">添加</span></button>
             </div>
           </div>
           <div id="customBgGallery" class="bg-thumb-grid"></div>
@@ -342,35 +348,35 @@
           <div id="gradientGallery" class="bg-thumb-grid"></div>
         </div>
         <div class="form-row">
-          <label>定时刷新间隔</label>
+          <label><span data-i18n="定时刷新间隔">定时刷新间隔</span></label>
           <select id="bgRefreshSelect">
-            <option value="0">不自动切换</option>
-            <option value="1">每 1 分钟</option>
-            <option value="5">每 5 分钟</option>
-            <option value="15">每 15 分钟</option>
-            <option value="30">每 30 分钟</option>
-            <option value="60">每 1 小时</option>
-            <option value="1440">每天 (24 小时)</option>
+            <option value="0" data-i18n="不自动切换">不自动切换</option>
+            <option value="1" data-i18n="每 1 分钟">每 1 分钟</option>
+            <option value="5" data-i18n="每 5 分钟">每 5 分钟</option>
+            <option value="15" data-i18n="每 15 分钟">每 15 分钟</option>
+            <option value="30" data-i18n="每 30 分钟">每 30 分钟</option>
+            <option value="60" data-i18n="每 1 小时">每 1 小时</option>
+            <option value="1440" data-i18n="每天 (24 小时)">每天 (24 小时)</option>
           </select>
         </div>
         <div class="form-row two-col">
           <div>
-            <label>背景模糊 (<span id="bgBlurVal">6</span>px)</label>
+            <label><span data-i18n="背景模糊 (">背景模糊 (</span><span id="bgBlurVal">6</span>px)</label>
             <input id="bgBlurRange" type="range" min="0" max="24" step="1" value="6" />
           </div>
           <div>
-            <label>遮罩暗度 (<span id="bgDimVal">35</span>%)</label>
+            <label><span data-i18n="遮罩暗度 (">遮罩暗度 (</span><span id="bgDimVal">35</span>%)</label>
             <input id="bgDimRange" type="range" min="0" max="80" step="5" value="35" />
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" id="btnExportConfig" class="btn glass-btn">导出配置</button>
+          <button type="button" id="btnExportConfig" class="btn glass-btn"><span data-i18n="导出配置">导出配置</span></button>
           <label class="btn glass-btn file-btn">
-            导入配置
+            <span data-i18n="导入配置">导入配置</span>
             <input id="importConfigInput" type="file" accept="application/json" hidden />
           </label>
           <div class="spacer"></div>
-          <button type="button" class="btn btn-primary" data-close>完成</button>
+          <button type="button" class="btn btn-primary" data-close><span data-i18n="完成">完成</span></button>
         </div>
       </div>
     </div>
@@ -378,146 +384,149 @@
     <!-- Widget Store & Custom Widget Modal -->
     <div id="widgetsModal" class="modal glass-modal hidden">
       <div class="modal-header">
-        <h2>组件中心 & 数据插件</h2>
+        <h2><span data-i18n="组件中心">组件中心</span> & <span data-i18n="数据插件">数据插件</span></h2>
         <button class="modal-close" data-close>&times;</button>
       </div>
       <div class="modal-body">
-        <h3 class="sub-heading">内置组件</h3>
+        <h3 class="sub-heading"><span data-i18n="内置组件">内置组件</span></h3>
         <div id="builtinWidgetsList" class="widget-store-list"></div>
 
-        <h3 class="sub-heading" style="margin-top:18px;">📊 添加数据插件 (图表 / 报表 · 自定义 JSON 数据接口)</h3>
+        <h3 class="sub-heading" style="margin-top:18px;"><span data-i18n="📊 添加数据插件 (图表 / 报表 · 自定义 JSON 数据接口)">📊 添加数据插件 (图表 / 报表 · 自定义 JSON 数据接口)</span></h3>
         <form id="dataPluginForm" class="custom-widget-form">
           <div class="form-row two-col">
             <div>
-              <label>插件名称</label>
-              <input id="dpTitle" type="text" required placeholder="例如：每日流量趋势 / 订单报表" />
+              <label><span data-i18n="插件名称">插件名称</span></label>
+              <input id="dpTitle" type="text" required placeholder="例如：每日流量趋势 / 订单报表"  data-i18n-placeholder="例如：每日流量趋势 / 订单报表"/>
             </div>
             <div>
-              <label>插件类型</label>
+              <label><span data-i18n="插件类型">插件类型</span></label>
               <select id="dpType">
-                <option value="chart">📊 图表插件 (折线/柱状/环形/KPI)</option>
-                <option value="report">📋 报表插件 (表格/筛选/导出)</option>
+                <option value="chart" data-i18n="📊 图表插件 (折线/柱状/环形/KPI)">📊 图表插件 (折线/柱状/环形/KPI)</option>
+                <option value="report" data-i18n="📋 报表插件 (表格/筛选/导出)">📋 报表插件 (表格/筛选/导出)</option>
               </select>
             </div>
           </div>
           <div class="form-row two-col">
             <div id="dpChartTypeWrap">
-              <label>图表样式</label>
+              <label><span data-i18n="图表样式">图表样式</span></label>
               <select id="dpChartType">
-                <option value="line">折线 / 面积图</option>
-                <option value="bar">柱状对比图</option>
-                <option value="donut">环形占比图</option>
-                <option value="kpi">核心 KPI + 微型趋势</option>
+                <option value="line" data-i18n="折线 / 面积图">折线 / 面积图</option>
+                <option value="bar" data-i18n="柱状对比图">柱状对比图</option>
+                <option value="donut" data-i18n="环形占比图">环形占比图</option>
+                <option value="kpi" data-i18n="核心 KPI + 微型趋势">核心 KPI + 微型趋势</option>
               </select>
             </div>
             <div>
-              <label>初始桌面尺寸 <small>(编辑模式可随时调整至 4×4)</small></label>
+              <label><span data-i18n="初始桌面尺寸">初始桌面尺寸</span> <small><span data-i18n="(编辑模式可随时调整至 4×4)">(编辑模式可随时调整至 4×4)</span></small></label>
               <select id="dpSize">
-                <option value="2x1">2×1 (宽卡片)</option>
-                <option value="2x2" selected>2×2 (标准图表/报表)</option>
-                <option value="3x2">3×2 (中宽面板)</option>
-                <option value="4x1">4×1 (横条总览)</option>
-                <option value="4x2">4×2 (宽幅仪表盘)</option>
-                <option value="4x4">4×4 (大屏全览)</option>
-                <option value="1x1">1×1 (紧凑小卡)</option>
+                <option value="2x1" data-i18n="2×1 (宽卡片)">2×1 (宽卡片)</option>
+                <option value="2x2" selected data-i18n="2×2 (标准图表/报表)">2×2 (标准图表/报表)</option>
+                <option value="3x2" data-i18n="3×2 (中宽面板)">3×2 (中宽面板)</option>
+                <option value="4x1" data-i18n="4×1 (横条总览)">4×1 (横条总览)</option>
+                <option value="4x2" data-i18n="4×2 (宽幅仪表盘)">4×2 (宽幅仪表盘)</option>
+                <option value="4x4" data-i18n="4×4 (大屏全览)">4×4 (大屏全览)</option>
+                <option value="1x1" data-i18n="1×1 (紧凑小卡)">1×1 (紧凑小卡)</option>
               </select>
             </div>
           </div>
           <div class="form-row two-col">
             <div>
-              <label>内网数据接口 URL <small>(优先使用，支持 {host})</small></label>
+              <label><span data-i18n="内网数据接口 URL">内网数据接口 URL</span> <small><span data-i18n="(优先使用，支持 {host})">(优先使用，支持 {host})</span></small></label>
               <input id="dpUrl" type="text" required placeholder="http://{host}:8080/api/report" />
             </div>
             <div>
-              <label>外网备用 URL <small>(可选，内网不通时自动切换)</small></label>
+              <label><span data-i18n="外网备用 URL">外网备用 URL</span> <small><span data-i18n="(可选，内网不通时自动切换)">(可选，内网不通时自动切换)</span></small></label>
               <input id="dpFallbackUrl" type="text" placeholder="https://example.org/api/report" />
             </div>
           </div>
           <div class="form-row two-col">
             <div>
-              <label>定时刷新间隔</label>
+              <label><span data-i18n="定时刷新间隔">定时刷新间隔</span></label>
               <select id="dpRefresh">
-                <option value="15">每 15 秒</option>
-                <option value="30">每 30 秒</option>
-                <option value="60" selected>每 1 分钟</option>
-                <option value="300">每 5 分钟</option>
-                <option value="1800">每 30 分钟</option>
-                <option value="0">仅手动刷新</option>
+                <option value="15" data-i18n="每 15 秒">每 15 秒</option>
+                <option value="30" data-i18n="每 30 秒">每 30 秒</option>
+                <option value="60" selected data-i18n="每 1 分钟">每 1 分钟</option>
+                <option value="300" data-i18n="每 5 分钟">每 5 分钟</option>
+                <option value="1800" data-i18n="每 30 分钟">每 30 分钟</option>
+                <option value="0" data-i18n="仅手动刷新">仅手动刷新</option>
               </select>
             </div>
             <div>
-              <label>Authorization 请求头 <small>(可选，例如 Bearer xxx)</small></label>
-              <input id="dpAuth" type="password" autocomplete="new-password" placeholder="留空表示无需鉴权" />
+              <label><span data-i18n="Authorization 请求头">Authorization 请求头</span> <small><span data-i18n="(可选，例如 Bearer xxx)">(可选，例如 Bearer xxx)</span></small></label>
+              <input id="dpAuth" type="password" autocomplete="new-password" placeholder="留空表示无需鉴权"  data-i18n-placeholder="留空表示无需鉴权"/>
             </div>
           </div>
-          <div class="form-row"><label><input id="dpFallbackAuth" type="checkbox" /> 允许将认证头发送至不同来源的备用接口（仅信任该接口时）</label></div>
-          <div class="form-row"><label><input id="dpAllowAI" type="checkbox" /> 允许将此报表提供给已启用的 AI 上下文模块</label></div>
+          <div class="form-row"><label><input id="dpFallbackAuth" type="checkbox" /> <span data-i18n="允许将认证头发送至不同来源的备用接口（仅信任该接口时）">允许将认证头发送至不同来源的备用接口（仅信任该接口时）</span></label></div>
+          <div class="form-row"><label><input id="dpAllowAI" type="checkbox" /> <span data-i18n="允许将此报表提供给已启用的 AI 上下文模块">允许将此报表提供给已启用的 AI 上下文模块</span></label></div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <button type="button" id="btnTestDataPlugin" class="btn glass-btn">🔍 测试接口</button>
-            <button type="submit" class="btn btn-primary">添加到桌面</button>
+            <button type="button" id="btnTestDataPlugin" class="btn glass-btn"><span data-i18n="🔍 测试接口">🔍 测试接口</span></button>
+            <button type="submit" class="btn btn-primary"><span data-i18n="添加到桌面">添加到桌面</span></button>
             <span id="dpTestStatus" style="font-size:12px; color:var(--text-muted);"></span>
           </div>
           <pre id="dpTestPreview" class="dp-test-preview hidden"></pre>
         </form>
         <div id="dataPluginsList" class="widget-store-list" style="margin-top:10px;"></div>
 
-        <h3 class="sub-heading" style="margin-top:18px;">添加自定义组件 (HTML / Iframe)</h3>
+        <h3 class="sub-heading" style="margin-top:18px;"><span data-i18n="添加自定义组件 (HTML / Iframe)">添加自定义组件 (HTML / Iframe)</span></h3>
         <form id="customWidgetForm" class="custom-widget-form">
           <div class="form-row two-col">
             <div>
-              <label>组件名称</label>
-              <input id="cwTitle" type="text" required placeholder="例如：汇率换算 / 本地监控" />
+              <label><span data-i18n="组件名称">组件名称</span></label>
+              <input id="cwTitle" type="text" required placeholder="例如：汇率换算 / 本地监控"  data-i18n-placeholder="例如：汇率换算 / 本地监控"/>
             </div>
             <div>
-              <label>展示方式</label>
+              <label><span data-i18n="展示方式">展示方式</span></label>
               <select id="cwDisplay">
-                <option value="card">桌面卡片</option>
-                <option value="modal">弹窗工具 (点击打开)</option>
+                <option value="card" data-i18n="桌面卡片">桌面卡片</option>
+                <option value="modal" data-i18n="弹窗工具 (点击打开)">弹窗工具 (点击打开)</option>
               </select>
             </div>
           </div>
           <div class="form-row two-col">
             <div>
-              <label>组件内容类型</label>
+              <label><span data-i18n="组件内容类型">组件内容类型</span></label>
               <select id="cwKind">
-                <option value="iframe">嵌入网页 URL (Iframe)</option>
-                <option value="html">自定义 HTML / JS 代码</option>
+                <option value="iframe" data-i18n="嵌入网页 URL (Iframe)">嵌入网页 URL (Iframe)</option>
+                <option value="html" data-i18n="自定义 HTML / JS 代码">自定义 HTML / JS 代码</option>
               </select>
             </div>
             <div>
-              <label>组件尺寸</label>
+              <label><span data-i18n="组件尺寸">组件尺寸</span></label>
               <select id="cwSize">
-                <option value="1x1">1×1 (小组件)</option>
-                <option value="2x1">2×1 (中组件)</option>
-                <option value="2x2">2×2 (方形大卡)</option>
-                <option value="3x2">3×2 (中宽大卡)</option>
-                <option value="4x1">4×1 (横条)</option>
-                <option value="4x2">4×2 (宽屏面板)</option>
-                <option value="4x4">4×4 (大屏面板)</option>
+                <option value="1x1" data-i18n="1×1 (小组件)">1×1 (小组件)</option>
+                <option value="2x1" data-i18n="2×1 (中组件)">2×1 (中组件)</option>
+                <option value="2x2" data-i18n="2×2 (方形大卡)">2×2 (方形大卡)</option>
+                <option value="3x2" data-i18n="3×2 (中宽大卡)">3×2 (中宽大卡)</option>
+                <option value="4x1" data-i18n="4×1 (横条)">4×1 (横条)</option>
+                <option value="4x2" data-i18n="4×2 (宽屏面板)">4×2 (宽屏面板)</option>
+                <option value="4x4" data-i18n="4×4 (大屏面板)">4×4 (大屏面板)</option>
               </select>
             </div>
           </div>
           <div class="form-row">
-            <label id="cwSourceLabel">网页 URL</label>
-            <textarea id="cwSource" rows="3" required placeholder="http://{host}:8080 或输入 HTML 代码..."></textarea>
+            <label id="cwSourceLabel" data-i18n="网页 URL">网页 URL</label>
+            <textarea id="cwSource" rows="3" required placeholder="http://{host}:8080 或输入 HTML 代码..." data-i18n-placeholder="http://{host}:8080 或输入 HTML 代码..."></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">添加到页面</button>
+          <button type="submit" class="btn btn-primary"><span data-i18n="添加到页面">添加到页面</span></button>
         </form>
         <div id="customWidgetsList" class="widget-store-list" style="margin-top:12px;"></div>
       </div>
     </div>
   </div>
 
-  <script src="/lockscreen.js?v=35"></script>
+  <script src="/i18n.js?v=1"></script>
+  <script src="/locales-en.js?v=1"></script>
+  <script>PortalI18n.setLocale(PortalI18n.locale());</script>
+  <script src="/lockscreen.js?v=36"></script>
   <script src="/bookmark-core.js?v=2"></script>
-  <script src="/bookmarks.js?v=1"></script>
+  <script src="/bookmarks.js?v=2"></script>
   <script src="/note-markdown.js?v=2"></script>
-  <script src="/portal-notes.js?v=2"></script>
-  <script src="/widgets.js?v=43"></script>
-  <script src="/ai-actions.js?v=1"></script>
-  <script src="/ai-assistant.js?v=44"></script>
+  <script src="/portal-notes.js?v=3"></script>
+  <script src="/widgets.js?v=44"></script>
+  <script src="/ai-actions.js?v=2"></script>
+  <script src="/ai-assistant.js?v=45"></script>
   <script src="/config-merge.js?v=1"></script>
-  <script src="/portal-modules.js?v=1"></script>
-  <script src="/app.js?v=48"></script>
+  <script src="/portal-modules.js?v=2"></script>
+  <script src="/app.js?v=49"></script>
 </body>
 </html>

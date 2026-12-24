@@ -1,6 +1,62 @@
-# Local Portal 1.2.1
+# Local Portal 1.3.0
 
 一个自托管、可配置的个人服务门户。核心是多场景桌面、服务/文件夹、书签和组件；运维状态、新闻、AI 上下文等属于**可选模块**，不依赖特定业务平台。新安装默认空桌面、时钟、渐变背景，不主动连接示例服务或外部数据源。
+
+
+> Self-hosted personal dashboard · Bookmarks · Markdown notes · Data widgets · Optional AI assistant
+>
+> **简体中文 / English** — change the interface language in Manage & settings. Your own content is never translated.
+
+## 界面预览 / Screenshots
+
+以下截图来自独立演示实例，所有服务、指标、报表和便签均为模拟数据。真实的新安装仍保持空白桌面，并不会自动启用外部数据源或导入私人配置。
+
+**Desktop · English**
+
+![English Local Portal desktop with demo traffic chart, inventory, and sticky note](docs/screenshots/desktop-en.png)
+
+**Desktop · 简体中文**
+
+![简体中文 Local Portal 模拟工作台](docs/screenshots/desktop-zh.png)
+
+<p align="center">
+  <img src="docs/screenshots/settings-en.png" alt="English settings and language selector" width="620" />
+  <img src="docs/screenshots/mobile-en.png" alt="Mobile dashboard with simulated data" width="260" />
+</p>
+
+## 演示数据 / Try the demo
+
+示例文件 examples/demo-config.json 包含模拟服务、流量趋势、库存报表、容量环形图、自定义 HTML 卡片及 Markdown 便签。示例图表为静态数据，服务链接仅指向 example.org 且不启用端口探测。不要覆盖正在使用的 data 目录。
+
+在一个新的专用数据目录中运行 demo，首次打开仍需自行设置 PIN：
+
+~~~bash
+# Linux / macOS (from the project folder)
+DEMO="$HOME/.local/share/local-portal-demo"
+mkdir -p "$DEMO"
+test ! -e "$DEMO/config.json" || { echo "Demo already configured; choose a new folder."; exit 1; }
+cp examples/demo-config.json "$DEMO/config.json"
+PORTAL_DATA_DIR="$DEMO" PORT=8887 ./start.sh
+~~~
+
+~~~powershell
+# Windows (from the project folder)
+$demo = Join-Path $env:LOCALAPPDATA "LocalPortalDemo"
+New-Item -ItemType Directory -Path $demo -Force | Out-Null
+if (Test-Path (Join-Path $demo "config.json")) { throw "Choose a new demo folder." }
+Copy-Item examples/demo-config.json (Join-Path $demo "config.json")
+$env:PORTAL_DATA_DIR = $demo
+$env:PORT = "8887"
+.\run.cmd
+~~~
+
+打开 http://127.0.0.1:8887。停止演示不影响自己的门户。
+
+## 界面语言 / Interface language
+
+管理与设置 → 界面语言 → 简体中文 / English → 保存。语言偏好跟随门户配置，切换后刷新并跨设备同步。旧配置缺省为简体中文。内置导航、设置、组件、书签、便签、锁屏和 AI 操作界面采用本地词表；用户录入内容、报表数据、书签名称与 AI 回复原样保留。外部接口返回的错误/文本可能保留来源语言。
+
+Translations are local and dependency-free. Add or adjust trusted UI strings in public/locales-en.js. The UI translates static strings only, never rendered user data.
 
 ## 快速开始
 

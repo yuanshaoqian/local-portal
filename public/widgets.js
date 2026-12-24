@@ -1,4 +1,5 @@
 (function () {
+  const L10N=window.PortalI18n;
   const ALL_WIDGET_SIZES = ['1x1', '2x1', '2x2', '3x2', '4x1', '4x2', '4x4'];
 
   function normalizeSize(s) {
@@ -13,13 +14,13 @@
 
   const BUILTIN_WIDGETS = [
     ...window.PortalBookmarks.widgetTypes,
-    { id: 'clock', name: '实时时钟', desc: '显示当前时间、日期与星期', size: '1x1', allowedSizes: ['1x1', '2x1', '2x2'] },
-    { id: 'system', name: '服务器状态', desc: '实时监控本机 CPU、内存与磁盘', size: '1x1', allowedSizes: ['1x1', '2x1', '2x2'] },
-    { id: 'pomodoro', name: '番茄钟', desc: '25 分钟专注倒计时', size: '1x1', allowedSizes: ['1x1', '2x1', '2x2'] },
-    { id: 'news', name: '每日新闻', desc: '可选 JSON 资讯接口聚合', size: '2x1', allowedSizes: ['2x1', '2x2', '4x2', '4x4'] },
-    { id: 'files', name: '文件快传', desc: '局域网 / 多端互传小文件 (最大 200MB)', size: '2x1', allowedSizes: ['2x1', '2x2', '4x2', '4x4'] },
-    { id: 'clipboard', name: '云剪贴板', desc: '跨端秒传文本、链接与命令', size: '2x1', allowedSizes: ['2x1', '2x2', '4x2', '4x4'] },
-    { id: 'notes', name: '快捷便签', desc: '桌面自由贴 / 手机端卡片备忘', size: 'special', allowedSizes: [] }
+    { id: 'clock', name: L10N.t('实时时钟'), desc: L10N.t('显示当前时间、日期与星期'), size: '1x1', allowedSizes: ['1x1', '2x1', '2x2'] },
+    { id: 'system', name: L10N.t('服务器状态'), desc: L10N.t('实时监控本机 CPU、内存与磁盘'), size: '1x1', allowedSizes: ['1x1', '2x1', '2x2'] },
+    { id: 'pomodoro', name: L10N.t('番茄钟'), desc: L10N.t('25 分钟专注倒计时'), size: '1x1', allowedSizes: ['1x1', '2x1', '2x2'] },
+    { id: 'news', name: L10N.t('每日新闻'), desc: L10N.t('可选 JSON 资讯接口聚合'), size: '2x1', allowedSizes: ['2x1', '2x2', '4x2', '4x4'] },
+    { id: 'files', name: L10N.t('文件快传'), desc: L10N.t('局域网 / 多端互传小文件 (最大 200MB)'), size: '2x1', allowedSizes: ['2x1', '2x2', '4x2', '4x4'] },
+    { id: 'clipboard', name: L10N.t('云剪贴板'), desc: L10N.t('跨端秒传文本、链接与命令'), size: '2x1', allowedSizes: ['2x1', '2x2', '4x2', '4x4'] },
+    { id: 'notes', name: L10N.t('快捷便签'), desc: L10N.t('桌面自由贴 / 手机端卡片备忘'), size: 'special', allowedSizes: [] }
   ];
 
   function getWidgetMeta(widgetId, config) {
@@ -130,7 +131,7 @@
     const d = Math.floor(sec / 86400);
     const h = Math.floor((sec % 86400) / 3600);
     const m = Math.floor((sec % 3600) / 60);
-    return d > 0 ? `${d}天 ${h}小时` : `${h}小时 ${m}分`;
+    return d > 0 ? L10N.tpl`${d}天 ${h}小时` : L10N.tpl`${h}小时 ${m}分`;
   }
 
   function makeDraggable(winEl, handleEl) {
@@ -166,7 +167,7 @@
     const win = document.createElement('div');
     win.id = 'calcWindow';
     win.className = 'floating-window';
-    win.innerHTML = `
+    win.innerHTML = L10N.tpl`
       <div class="floating-header">
         <span>🧮 计算器</span>
         <button class="modal-close" style="font-size:18px" title="关闭">&times;</button>
@@ -219,11 +220,11 @@
           if (!/^[0-9+\-*/.%()\s]+$/.test(expr)) throw new Error('Invalid');
           const res = Function(`"use strict"; return (${expr})`)();
           exprEl.textContent = expr + ' =';
-          expr = Number.isFinite(res) ? String(Number(res.toFixed(10))) : '错误';
+          expr = Number.isFinite(res) ? String(Number(res.toFixed(10))) : L10N.t('错误');
           valEl.textContent = expr;
-          if (expr === '错误') expr = '';
+          if (expr === L10N.t('错误')) expr = '';
         } catch {
-          valEl.textContent = '错误';
+          valEl.textContent = L10N.t('错误');
           expr = '';
         }
       } else {
@@ -295,7 +296,7 @@
       return window.PortalBookmarks.renderWidget(card, widgetId);
     }
     if (widgetId === 'clock') {
-      card.innerHTML = `
+      card.innerHTML = L10N.tpl`
         <div class="widget-header"><span>时钟</span><span>LOCAL</span></div>
         <div class="widget-clock-time" id="wClockTime">--:--<span class="widget-clock-sec">--</span></div>
         <div class="widget-clock-date" id="wClockDate">----</div>
@@ -305,12 +306,12 @@
         const t = card.querySelector('#wClockTime');
         const d = card.querySelector('#wClockDate');
         if (t) {
-          const hhmm = now.toLocaleTimeString('zh-CN', { hour12: false, hour: '2-digit', minute: '2-digit' });
+          const hhmm = now.toLocaleTimeString(L10N.locale(), { hour12: false, hour: '2-digit', minute: '2-digit' });
           const ss = String(now.getSeconds()).padStart(2, '0');
           t.innerHTML = `${hhmm}<span class="widget-clock-sec">:${ss}</span>`;
         }
         if (d) {
-          d.textContent = now.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric', weekday: 'short' });
+          d.textContent = now.toLocaleDateString(L10N.locale(), { month: 'short', day: 'numeric', weekday: 'short' });
         }
       };
       tick();
@@ -319,7 +320,7 @@
     }
 
     if (widgetId === 'system') {
-      card.innerHTML = `
+      card.innerHTML = L10N.tpl`
         <div class="widget-header"><span>主机状态</span><span id="wSysHost">--</span></div>
         <div id="wSysBody" style="font-size:11.5px; color:var(--text-muted)">加载中...</div>
       `;
@@ -332,10 +333,10 @@
           if (!bodyEl) return;
           if (hostEl) hostEl.textContent = s.hostname.split('-')[0];
           const load1 = (s.loadavg && s.loadavg[0] != null) ? s.loadavg[0].toFixed(2) : '0.00';
-          bodyEl.innerHTML = `
+          bodyEl.innerHTML = L10N.tpl`
             <div class="stat-row"><span>内存</span><span>${s.memUsedPct}%</span></div>
             <div class="stat-bar"><div class="stat-bar-fill" style="width:${s.memUsedPct}%"></div></div>
-            ${s.disk ? `<div class="stat-row"><span>磁盘</span><span>${s.disk.usedPct}%</span></div>
+            ${s.disk ? L10N.tpl`<div class="stat-row"><span>磁盘</span><span>${s.disk.usedPct}%</span></div>
             <div class="stat-bar"><div class="stat-bar-fill" style="width:${s.disk.usedPct}%"></div></div>` : ''}
             <div class="stat-row" style="margin-top:2px;"><span>负载 ${load1}</span><span>${formatUptime(s.uptime)}</span></div>
           `;
@@ -348,11 +349,11 @@
 
     if (widgetId === 'pomodoro') {
       const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-      card.innerHTML = `
+      card.innerHTML = L10N.tpl`
         <div class="widget-header"><span>番茄专注</span><span>25M</span></div>
         <div class="widget-clock-time" id="wPomoTime">${fmt(pomoRemaining)}</div>
         <div style="display:flex; gap:6px;">
-          <button class="btn glass-btn" style="padding:5px 10px; font-size:12px;" id="wPomoToggle">${pomoRunning ? '暂停' : '开始'}</button>
+          <button class="btn glass-btn" style="padding:5px 10px; font-size:12px;" id="wPomoToggle">${pomoRunning ? L10N.t('暂停') : L10N.t('开始')}</button>
           <button class="btn glass-btn" style="padding:5px 10px; font-size:12px;" id="wPomoReset">重置</button>
         </div>
       `;
@@ -364,10 +365,10 @@
         if (pomoRunning) {
           clearInterval(pomoTimer);
           pomoRunning = false;
-          toggleBtn.textContent = '开始';
+          toggleBtn.textContent = L10N.t('开始');
         } else {
           pomoRunning = true;
-          toggleBtn.textContent = '暂停';
+          toggleBtn.textContent = L10N.t('暂停');
           pomoTimer = setInterval(() => {
             if (pomoRemaining > 0) {
               pomoRemaining--;
@@ -375,7 +376,7 @@
             } else {
               clearInterval(pomoTimer);
               pomoRunning = false;
-              if (toggleBtn) toggleBtn.textContent = '开始';
+              if (toggleBtn) toggleBtn.textContent = L10N.t('开始');
             }
           }, 1000);
         }
@@ -386,20 +387,20 @@
         pomoRunning = false;
         pomoRemaining = 25 * 60;
         timeEl.textContent = fmt(pomoRemaining);
-        toggleBtn.textContent = '开始';
+        toggleBtn.textContent = L10N.t('开始');
       };
       return;
     }
 
     if (widgetId === 'news') {
       const NEWS_CATS = [
-        { label: '热点', query: '今日热点新闻' },
-        { label: '科技', query: '今日科技新闻' },
+        { label: L10N.t('热点'), query: '今日热点新闻' },
+        { label: L10N.t('科技'), query: '今日科技新闻' },
         { label: 'AI', query: '人工智能 AI 最新新闻' },
-        { label: '财经', query: '今日财经新闻' }
+        { label: L10N.t('财经'), query: '今日财经新闻' }
       ];
       let activeCat = NEWS_CATS[0];
-      card.innerHTML = `
+      card.innerHTML = L10N.tpl`
         <div class="widget-header">
           <span>📰 每日新闻</span>
           <div class="news-tabs">
@@ -417,25 +418,25 @@
         scrollHideTimer = setTimeout(() => listEl.classList.remove('is-scrolling'), 1000);
       }, { passive: true });
       const loadNews = async (force = false) => {
-        listEl.innerHTML = '<div class="news-empty">加载中...</div>';
+        listEl.innerHTML = L10N.t('<div class="news-empty">加载中...</div>');
         try {
           const url = `/api/daily-news?q=${encodeURIComponent(activeCat.query)}${force ? '&refresh=1' : ''}`;
           const res = await fetch(url);
           const data = await res.json();
-          if(!res.ok){listEl.textContent=data.error||'请先配置资讯模块';return;}
+          if(!res.ok){listEl.textContent=data.error||L10N.t('请先配置资讯模块');return;}
           const items = data.items || [];
           if (items.length === 0) {
-            listEl.innerHTML = '<div class="news-empty">暂无新闻结果，点击右上角 ↻ 重试</div>';
+            listEl.innerHTML = L10N.t('<div class="news-empty">暂无新闻结果，点击右上角 ↻ 重试</div>');
             return;
           }
           listEl.innerHTML = items.map((it) => `
             <a class="news-item" href="${escapeHtml(it.url)}" target="_blank" rel="noopener" title="${escapeHtml(it.content || it.title)}">
               <span class="news-item-title">${escapeHtml(it.title)}</span>
-              <span class="news-item-src">${escapeHtml(it.source || '新闻')}</span>
+              <span class="news-item-src">${escapeHtml(it.source || L10N.t('新闻'))}</span>
             </a>
           `).join('');
         } catch {
-          listEl.innerHTML = '<div class="news-empty">获取失败，请检查资讯模块配置</div>';
+          listEl.innerHTML = L10N.t('<div class="news-empty">获取失败，请检查资讯模块配置</div>');
         }
       };
       card.querySelectorAll('.news-tab[data-idx]').forEach((btn) => {
@@ -456,7 +457,7 @@
     }
 
     if (widgetId === 'files') {
-      card.innerHTML = `
+      card.innerHTML = L10N.tpl`
         <div class="widget-header">
           <span>📁 文件快传</span>
           <div class="news-tabs">
@@ -478,10 +479,10 @@
           const data = await res.json();
           const files = data.files || [];
           if (files.length === 0) {
-            listEl.innerHTML = '<div class="news-empty">暂无文件，点击「＋ 上传」或拖拽文件到此处</div>';
+            listEl.innerHTML = L10N.t('<div class="news-empty">暂无文件，点击「＋ 上传」或拖拽文件到此处</div>');
             return;
           }
-          listEl.innerHTML = files.map((f) => `
+          listEl.innerHTML = files.map((f) => L10N.tpl`
             <div class="news-item">
               <a class="news-item-title" style="color:inherit; text-decoration:none;" href="/api/files/download?name=${encodeURIComponent(f.name)}" title="点击下载 ${escapeHtml(f.name)}">
                 📄 ${escapeHtml(f.name)}
@@ -499,7 +500,7 @@
             };
           });
         } catch {
-          listEl.innerHTML = '<div class="news-empty">获取文件列表失败</div>';
+          listEl.innerHTML = L10N.t('<div class="news-empty">获取文件列表失败</div>');
         }
       };
 
@@ -513,7 +514,7 @@
             xhr.upload.onprogress = (ev) => {
               if (ev.lengthComputable) {
                 const pct = Math.round((ev.loaded / ev.total) * 100);
-                listEl.innerHTML = `<div class="news-empty">正在上传 ${escapeHtml(file.name)} (${pct}%)...</div>`;
+                listEl.innerHTML = L10N.tpl`<div class="news-empty">正在上传 ${escapeHtml(file.name)} (${pct}%)...</div>`;
               }
             };
             xhr.onload = () => resolve();
@@ -549,7 +550,7 @@
     }
 
     if (widgetId === 'clipboard') {
-      card.innerHTML = `
+      card.innerHTML = L10N.tpl`
         <div class="widget-header">
           <span>📋 云剪贴板</span>
           <div class="news-tabs">
@@ -585,10 +586,10 @@
 
       const renderList = (items) => {
         if (!items || items.length === 0) {
-          listEl.innerHTML = '<div class="news-empty">暂无剪贴板记录</div>';
+          listEl.innerHTML = L10N.t('<div class="news-empty">暂无剪贴板记录</div>');
           return;
         }
-        listEl.innerHTML = items.map((it) => `
+        listEl.innerHTML = items.map((it) => L10N.tpl`
           <div class="news-item">
             <span class="news-item-title" title="${escapeHtml(it.text)}">${escapeHtml(it.text)}</span>
             <button type="button" class="news-tab w-cb-copy" data-id="${escapeHtml(it.id)}">复制</button>
@@ -623,7 +624,7 @@
           const d = await res.json();
           renderList(d.items || []);
         } catch {
-          listEl.innerHTML = '<div class="news-empty">加载失败</div>';
+          listEl.innerHTML = L10N.t('<div class="news-empty">加载失败</div>');
         }
       };
 
@@ -632,7 +633,7 @@
         const text = inputEl.value.trim();
         if (!text) return;
         inputEl.value = '';
-        const device = /iPhone|iPad|Android/i.test(navigator.userAgent) ? '手机' : '电脑';
+        const device = /iPhone|iPad|Android/i.test(navigator.userAgent) ? L10N.t('手机') : L10N.t('电脑');
         const res = await fetch('/api/clipboard', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -670,7 +671,7 @@
 
       if (rawRows.length > 0 && Array.isArray(rawRows[0])) {
         if (columns.length === 0) {
-          columns = rawRows[0].map((_, idx) => `列${idx + 1}`);
+          columns = rawRows[0].map((_, idx) => L10N.tpl`列${idx + 1}`);
         }
         rows = rawRows;
       } else if (rawRows.length > 0 && typeof rawRows[0] === 'object') {
@@ -734,7 +735,7 @@
       const series = norm.series || [];
       const labels = norm.labels || [];
       if (series.length === 0 || !Array.isArray(series[0].data) || series[0].data.length === 0) {
-        containerEl.innerHTML = '<div class="news-empty">暂无图表数值</div>';
+        containerEl.innerHTML = L10N.t('<div class="news-empty">暂无图表数值</div>');
         return;
       }
 
@@ -751,7 +752,7 @@
           const frac = v / total;
           const dash = frac * circ;
           const color = CHART_COLORS[idx % CHART_COLORS.length];
-          const lbl = labels[idx] || `项 ${idx + 1}`;
+          const lbl = labels[idx] || L10N.tpl`项 ${idx + 1}`;
           const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="14" stroke-dasharray="${dash.toFixed(2)} ${(circ - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" data-tip="${escapeHtml(lbl)}: ${v} (${Math.round(frac * 100)}%)" style="cursor:pointer; transition:opacity 0.15s;" />`;
           offset += dash;
           return el;
@@ -972,7 +973,7 @@
       if (cols.length === 0) {
         wrapEl.innerHTML = norm.rawText
           ? `<div style="padding:8px; font-size:12px; white-space:pre-wrap;">${escapeHtml(norm.rawText)}</div>`
-          : '<div class="news-empty">暂无报表数据</div>';
+          : L10N.t('<div class="news-empty">暂无报表数据</div>');
         return;
       }
       const kw = searchKeyword.trim().toLowerCase();
@@ -985,7 +986,7 @@
           <thead><tr>${cols.map((c, idx) => `<th data-col="${idx}">${escapeHtml(c)}</th>`).join('')}</tr></thead>
           <tbody>
             ${shown.length === 0
-              ? `<tr><td colspan="${cols.length}" style="text-align:center; color:var(--text-muted); padding:16px;">无匹配记录</td></tr>`
+              ? L10N.tpl`<tr><td colspan="${cols.length}" style="text-align:center; color:var(--text-muted); padding:16px;">无匹配记录</td></tr>`
               : shown.map((r) => `<tr>${cols.map((_, ci) => `<td title="${escapeHtml(String(r[ci] ?? ''))}">${formatCellBadge(r[ci])}</td>`).join('')}</tr>`).join('')}
           </tbody>
         </table>
@@ -1015,17 +1016,17 @@
       document.querySelectorAll('.dp-modal-overlay').forEach((el) => el.remove());
       const overlay = document.createElement('div');
       overlay.className = 'dp-modal-overlay';
-      overlay.innerHTML = `
+      overlay.innerHTML = L10N.tpl`
         <div class="dp-modal-card glass-modal">
           <div class="modal-header" style="padding:0 0 8px 0; border-bottom:1px solid rgba(255,255,255,0.12);">
             <h2>${plugin.type === 'report' ? '📋' : '📊'} ${escapeHtml(norm.title || plugin.title)}</h2>
             <div style="display:flex; gap:8px; align-items:center;">
               <button type="button" class="btn glass-btn dp-modal-refresh" style="padding:5px 10px; font-size:12px;">↻ 刷新</button>
-              ${(norm.rows || []).length > 0 ? '<button type="button" class="btn glass-btn dp-modal-csv" style="padding:5px 10px; font-size:12px;">⬇ 导出 CSV</button>' : ''}
+              ${(norm.rows || []).length > 0 ? L10N.t('<button type="button" class="btn glass-btn dp-modal-csv" style="padding:5px 10px; font-size:12px;">⬇ 导出 CSV</button>') : ''}
               <button class="modal-close" style="font-size:22px;">&times;</button>
             </div>
           </div>
-          ${(norm.rows || []).length > 0 ? '<input type="text" class="dp-modal-search" placeholder="搜索过滤报表行..." style="background:rgba(0,0,0,0.28); border:1px solid rgba(255,255,255,0.16); border-radius:10px; padding:7px 12px; color:#fff; font-size:13px; outline:none;" />' : ''}
+          ${(norm.rows || []).length > 0 ? L10N.t('<input type="text" class="dp-modal-search" placeholder="搜索过滤报表行..." style="background:rgba(0,0,0,0.28); border:1px solid rgba(255,255,255,0.16); border-radius:10px; padding:7px 12px; color:#fff; font-size:13px; outline:none;" />') : ''}
           ${(norm.series || []).length > 0 ? '<div class="dp-svg-wrap" style="flex:0 0 auto; min-height:200px; max-height:240px;"></div>' : ''}
           ${(norm.rows || []).length > 0 ? `<div class="dp-table-wrap" style="flex:1; min-height:200px; max-height:${(norm.series || []).length > 0 ? 'calc(90vh - 380px)' : 'calc(90vh - 165px)'};"></div>` : ''}
         </div>
@@ -1070,7 +1071,7 @@
     const dp = (config.widgets?.dataPlugins || []).find((p) => p.id === widgetId);
     if (dp) {
       const slotSize = normalizeSize(dp.size || '2x2');
-      card.innerHTML = `
+      card.innerHTML = L10N.tpl`
         <div class="widget-header">
           <span>${dp.type === 'report' ? '📋' : '📊'} ${escapeHtml(dp.title)}</span>
           <div class="news-tabs">
@@ -1080,7 +1081,7 @@
           </div>
         </div>
         <div class="dp-card-body"><div class="news-empty">正在请求数据...</div></div>
-        <div class="dp-footer-meta"><span class="dp-meta-time">--</span><span>${Number(dp.refreshSec) > 0 ? `${dp.refreshSec}s 自动更新` : '手动更新'}</span></div>
+        <div class="dp-footer-meta"><span class="dp-meta-time">--</span><span>${Number(dp.refreshSec) > 0 ? L10N.tpl`${dp.refreshSec}s 自动更新` : L10N.t('手动更新')}</span></div>
       `;
       const bodyEl = card.querySelector('.dp-card-body');
       const timeEl = card.querySelector('.dp-meta-time');
@@ -1093,7 +1094,7 @@
         try {
           const res = await fetch(`/api/data-plugin/fetch?id=${encodeURIComponent(dp.id)}${force ? '&refresh=1' : ''}`, { cache: 'no-store' });
           const payload = await res.json();
-          if (!res.ok || !payload.ok) throw new Error(payload.error || '请求失败');
+          if (!res.ok || !payload.ok) throw new Error(payload.error || L10N.t('请求失败'));
           latestNorm = normalizePluginPayload(payload.data, dp);
           bodyEl.innerHTML = '';
 
@@ -1138,7 +1139,7 @@
             inlineSearchEl = document.createElement('input');
             inlineSearchEl.type = 'text';
             inlineSearchEl.className = 'dp-inline-search hidden';
-            inlineSearchEl.placeholder = '过滤当前报表行...';
+            inlineSearchEl.placeholder = L10N.t('过滤当前报表行...');
             bodyEl.appendChild(inlineSearchEl);
 
             inlineTblWrap = document.createElement('div');
@@ -1157,13 +1158,13 @@
 
           const dt = new Date(payload.fetchedAt || Date.now());
           const routeTag = payload.route === 'extranet'
-            ? '<span class="dp-route-badge extranet">外网</span>'
-            : '<span class="dp-route-badge intranet">内网</span>';
-          timeEl.innerHTML = `${routeTag} 更新于 ${dt.toLocaleTimeString('zh-CN', { hour12: false })}`;
+            ? L10N.t('<span class="dp-route-badge extranet">外网</span>')
+            : L10N.t('<span class="dp-route-badge intranet">内网</span>');
+          timeEl.innerHTML = L10N.tpl`${routeTag} 更新于 ${dt.toLocaleTimeString(L10N.locale(), { hour12: false })}`;
           return latestNorm;
         } catch (err) {
-          timeEl.innerHTML = '<span class="dp-route-badge offline">离线</span> 连接失败';
-          bodyEl.innerHTML = `
+          timeEl.innerHTML = L10N.t('<span class="dp-route-badge offline">离线</span> 连接失败');
+          bodyEl.innerHTML = L10N.tpl`
             <div class="dp-empty-state">
               <div class="dp-empty-icon">📡</div>
               <div class="dp-empty-title">暂无数据 · 链接失败</div>
@@ -1216,7 +1217,7 @@
 
     const cw = (config.widgets?.customWidgets || []).find((w) => w.id === widgetId);
     if (cw) {
-      card.innerHTML = `<div class="widget-header"><span>${escapeHtml(cw.title)}</span><span>自定义</span></div>`;
+      card.innerHTML = L10N.tpl`<div class="widget-header"><span>${escapeHtml(cw.title)}</span><span>自定义</span></div>`;
       const iframe = document.createElement('iframe');
       iframe.style.cssText = 'width:100%; flex:1; border:none; border-radius:10px; background:rgba(255,255,255,0.06);';
       if (cw.kind === 'iframe') {
@@ -1264,7 +1265,7 @@
         const allowed = getAllowedSizesForSlot(slot, config);
         const toolbar = document.createElement('div');
         toolbar.className = 'widget-edit-toolbar';
-        toolbar.innerHTML = `<button type="button" class="widget-size-pill" title="调整组件大小">${formatSizeLabel(slotSize)} ⤢</button>`;
+        toolbar.innerHTML = L10N.tpl`<button type="button" class="widget-size-pill" title="调整组件大小">${formatSizeLabel(slotSize)} ⤢</button>`;
         const pillBtn = toolbar.querySelector('.widget-size-pill');
         pillBtn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -1390,7 +1391,7 @@
               if (isStack && !hint) {
                 const h = document.createElement('div');
                 h.className = 'widget-stack-hint';
-                h.textContent = '📚 松手叠放合并';
+                h.textContent = L10N.t('📚 松手叠放合并');
                 pe.appendChild(h);
               } else if (!isStack && hint) {
                 hint.remove();
@@ -1492,7 +1493,7 @@
           const dot = document.createElement('button');
           dot.type = 'button';
           dot.className = 'stack-dot' + (idx === (slot.activeIndex || 0) ? ' active' : '');
-          dot.title = '切换叠放组件';
+          dot.title = L10N.t('切换叠放组件');
           dot.onclick = (e) => {
             e.stopPropagation();
             slot.activeIndex = idx;

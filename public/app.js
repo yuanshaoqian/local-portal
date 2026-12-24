@@ -1,4 +1,5 @@
 (function () {
+  const L10N=window.PortalI18n;
   const PRESET_ICONS = {
     globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
     server: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1"/><circle cx="6" cy="17.5" r="1"/></svg>',
@@ -137,7 +138,7 @@
   }
   function blockConflict() {
     conflictPending=true;
-    showSaveError('其他设备修改了相同配置。本地变更暂未保存，请先导出副本或刷新后重试。');
+    showSaveError(L10N.t('其他设备修改了相同配置。本地变更暂未保存，请先导出副本或刷新后重试。'));
     return false;
   }
   async function performConfigSave(importMode=false) {
@@ -146,22 +147,22 @@
     let pending=copyConfig(original),merged=false;
     const request=body=>fetch('/api/config',{method:'PUT',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     let res;
-    try{res=await request(pending);}catch{return showSaveError('保存失败：无法连接服务'),false;}
+    try{res=await request(pending);}catch{return showSaveError(L10N.t('保存失败：无法连接服务')),false;}
     if(res.status===409){
       let remote;try{remote=(await res.json()).serverConfig;}catch{}
       if(!remote||!savedBase||importMode||secretEdit(original))return blockConflict();
       const merge=window.PortalConfigMerge.merge(savedBase,original,remote,mergeOptions());
       if(!merge.ok)return blockConflict();
       pending=merge.config;merged=true;
-      try{res=await request(pending);}catch{return showSaveError('合并后保存失败：网络不可用'),false;}
+      try{res=await request(pending);}catch{return showSaveError(L10N.t('合并后保存失败：网络不可用')),false;}
       if(res.status===409)return blockConflict();
     }
     if(!res.ok){
       let detail='';try{detail=(await res.json()).error||'';}catch{}
-      showSaveError('保存失败：'+(detail||('HTTP '+res.status)));return false;
+      showSaveError(L10N.t('保存失败：')+(detail||('HTTP '+res.status)));return false;
     }
     let saved;try{saved=(await res.json()).config;}catch{}
-    if(!saved||!Number.isSafeInteger(saved.updatedAt)){showSaveError('服务器未确认保存版本，请刷新核对');return false;}
+    if(!saved||!Number.isSafeInteger(saved.updatedAt)){showSaveError(L10N.t('服务器未确认保存版本，请刷新核对'));return false;}
     const latest=configSnapshot();
     savedBase=copyConfig(saved);
     if(merged){
@@ -179,7 +180,7 @@
   }
   function saveConfig(importMode=false) {
     savesPending++;unsavedChanges=true;
-    const task=saveQueue.then(()=>performConfigSave(importMode)).catch(()=>{showSaveError('配置保存失败，请检查配置并重试');return false;});
+    const task=saveQueue.then(()=>performConfigSave(importMode)).catch(()=>{showSaveError(L10N.t('配置保存失败，请检查配置并重试'));return false;});
     saveQueue=task.then(ok=>{if(ok&&savesPending===1)unsavedChanges=!window.PortalConfigMerge.equal(sanitizedSnapshot(configSnapshot()),sanitizedSnapshot(savedBase));return ok;}).finally(()=>{savesPending--;});
     return task;
   }
@@ -193,7 +194,7 @@
     const task=(async()=>{
       try{
         const r=await fetch('/api/config',{method:'PUT',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(draft)});
-        if(!r.ok){showSaveError(r.status===409?'配置已变化，请重新生成 AI 操作计划':'AI 操作保存失败');return false;}
+        if(!r.ok){showSaveError(r.status===409?L10N.t('配置已变化，请重新生成 AI 操作计划'):L10N.t('AI 操作保存失败'));return false;}
         const saved=(await r.json()).config;
         if(!saved||!Number.isSafeInteger(saved.updatedAt))return false;
         const latest=configSnapshot();
@@ -205,7 +206,7 @@
         }else replaceConfig(saved);
         renderPageSwitcher();window.PortalWidgets.renderWidgets(config,saveConfig,resolveUrl,editMode);renderGrid();checkAllStatuses();
         return true;
-      }catch{showSaveError('AI 操作保存未确认');return false;}
+      }catch{showSaveError(L10N.t('AI 操作保存未确认'));return false;}
     })();
     saveQueue=task.then(ok=>{if(ok&&savesPending===1)unsavedChanges=!window.PortalConfigMerge.equal(sanitizedSnapshot(configSnapshot()),sanitizedSnapshot(savedBase));else if(!ok&&savesPending===1&&!conflictPending)unsavedChanges=!window.PortalConfigMerge.equal(sanitizedSnapshot(configSnapshot()),sanitizedSnapshot(savedBase));return ok;}).finally(()=>{savesPending--;});
     return task;
@@ -227,8 +228,9 @@
         if (!force && (fresh.updatedAt || 0) <= (config.updatedAt || 0)) return;
         savedBase=copyConfig(fresh);
         config=fresh;
+        if(L10N.syncFromConfig(config.uiLocale)){location.reload();return;}
         ensurePages();
-        document.getElementById('portalTitle').textContent = config.title || '本地服务中心';
+        document.getElementById('portalTitle').textContent = config.title || L10N.t('本地服务中心');
         await refreshBackground(false);
         setupBgRefreshTimer();
         renderPageSwitcher();
@@ -249,7 +251,7 @@
   }
   function openServiceUrl(v){
     try{const url=new URL(resolveUrl(v));if(!['http:','https:'].includes(url.protocol)||url.username||url.password)throw Error();window.open(url.toString(),'_blank','noopener');}
-    catch{showSaveError('服务链接无效：仅支持 HTTP / HTTPS');}
+    catch{showSaveError(L10N.t('服务链接无效：仅支持 HTTP / HTTPS'));}
   }
   function renderIconContent(svc, isMini = false) {
     if (svc.iconType === 'url' || svc.iconType === 'upload') {
@@ -308,7 +310,7 @@
         }
         const img = bingImages[(config.background.bingIndex || 0) % bingImages.length];
         setLayerBackground(img.url, false);
-        captionText.textContent = `Bing 每日推荐 · ${img.title}${img.copyright ? ' — ' + img.copyright : ''}`;
+        captionText.textContent = L10N.tpl`Bing 每日推荐 · ${img.title}${img.copyright ? ' — ' + img.copyright : ''}`;
         captionEl.classList.remove('hidden');
         return;
       }
@@ -322,7 +324,7 @@
       }
       const url = config.background.customImages[(config.background.customIndex || 0) % config.background.customImages.length];
       setLayerBackground(url, false);
-      captionText.textContent = `自定义壁纸 (${(bg.customIndex % bg.customImages.length) + 1}/${bg.customImages.length})`;
+      captionText.textContent = L10N.tpl`自定义壁纸 (${(bg.customIndex % bg.customImages.length) + 1}/${bg.customImages.length})`;
       captionEl.classList.toggle('hidden', bg.customImages.length <= 1);
       return;
     }
@@ -348,7 +350,7 @@
     if (cw) {
       window.PortalWidgets.openCustomModal(cw, resolveUrl);
     } else {
-      alert('未找到对应的自定义组件，请检查组件中心');
+      alert(L10N.t('未找到对应的自定义组件，请检查组件中心'));
     }
   }
 
@@ -366,10 +368,10 @@
     const st = statusMap[svc.id];
     const dotClass = st === true ? 'online' : st === false ? 'offline' : '';
 
-    el.innerHTML = `
+    el.innerHTML = L10N.tpl`
       <span class="edit-badge" title="编辑">✎</span>
       <div class="app-icon${svc.color === 'transparent' ? ' icon-no-background' : ''}" style="background:${safeColor(svc.color)}">
-        ${isWidget || svc.monitor === false ? '' : `<span class="status-dot ${dotClass}" title="${st === true ? '端口可达' : st === false ? '端口未连通' : '未检测或已过期'}"></span>`}
+        ${isWidget || svc.monitor === false ? '' : `<span class="status-dot ${dotClass}" title="${st === true ? L10N.t('端口可达') : st === false ? L10N.t('端口未连通') : L10N.t('未检测或已过期')}"></span>`}
         ${renderIconContent(svc)}
       </div>
       <div class="app-label"></div>
@@ -448,7 +450,7 @@
       `<div class="folder-mini-icon${c.color === 'transparent' ? ' icon-no-background' : ''}" style="background:${safeColor(c.color)}">${renderIconContent(c, true)}</div>`
     ).join('');
 
-    el.innerHTML = `
+    el.innerHTML = L10N.tpl`
       <span class="edit-badge" title="编辑文件夹">✎</span>
       <div class="folder-icon">${minis}</div>
       <div class="app-label">${escapeMarkup(folder.name)}</div>
@@ -488,13 +490,13 @@
       config.pages = [
         {
           id: 'page-1',
-          name: '主桌面',
+          name: L10N.t('主桌面'),
           items: Array.isArray(config.items) ? config.items : [],
           widgets: { enabled: baseEnabled, layout: baseLayout }
         },
         {
           id: 'page-2',
-          name: '场景 2',
+          name: L10N.t('场景 2'),
           items: [],
           widgets: { enabled: [], layout: [] }
         }
@@ -545,7 +547,7 @@
 
     const hdr = document.createElement('div');
     hdr.className = 'page-popover-header';
-    hdr.innerHTML = `<span>切换页面 (${config.pages.length})</span><span>独立图标与组件</span>`;
+    hdr.innerHTML = L10N.tpl`<span>切换页面 (${config.pages.length})</span><span>独立图标与组件</span>`;
     pop.appendChild(hdr);
 
     config.pages.forEach((p) => {
@@ -554,18 +556,18 @@
       const iCount = (p.items || []).length;
       const row = document.createElement('div');
       row.className = 'page-popover-item' + (isAct ? ' active' : '');
-      row.innerHTML = `
+      row.innerHTML = L10N.tpl`
         <span style="width:14px; text-align:center; color:#38bdf8; font-weight:700;">${isAct ? '✓' : ''}</span>
         <span class="page-popover-name"></span>
         <span class="page-popover-meta">${wCount}组件 · ${iCount}图标</span>
         <span class="page-popover-act rename" title="重命名">✎</span>
-        ${config.pages.length > 1 ? '<span class="page-popover-act del" title="删除页面">×</span>' : ''}
+        ${config.pages.length > 1 ? L10N.t('<span class="page-popover-act del" title="删除页面">×</span>') : ''}
       `;
       row.querySelector('.page-popover-name').textContent = p.name;
       row.onclick = async (e) => {
         e.stopPropagation();
         if (e.target.classList.contains('del')) {
-          if (!confirm(`确定删除页面「${p.name}」吗？`)) return;
+          if (!confirm(L10N.tpl`确定删除页面「${p.name}」吗？`)) return;
           config.pages = config.pages.filter((x) => x.id !== p.id);
           if (currentPageId === p.id) currentPageId = config.pages[0].id;
           ensurePages();
@@ -576,7 +578,7 @@
           return;
         }
         if (e.target.classList.contains('rename')) {
-          const next = prompt('重命名页面：', p.name);
+          const next = prompt(L10N.t('重命名页面：'), p.name);
           if (next && next.trim()) {
             p.name = next.trim();
             await saveConfig();
@@ -595,10 +597,10 @@
     footer.className = 'page-popover-footer';
     const addPageBtn = document.createElement('button');
     addPageBtn.type = 'button';
-    addPageBtn.textContent = '＋ 新建页面';
+    addPageBtn.textContent = L10N.t('＋ 新建页面');
     addPageBtn.onclick = async (e) => {
       e.stopPropagation();
-      const name = prompt('新页面名称：', `场景 ${config.pages.length + 1}`);
+      const name = prompt(L10N.t('新页面名称：'), L10N.tpl`场景 ${config.pages.length + 1}`);
       if (!name || !name.trim()) return;
       const np = {
         id: `page-${Date.now()}`,
@@ -613,11 +615,11 @@
     };
     const titleBtn = document.createElement('button');
     titleBtn.type = 'button';
-    titleBtn.textContent = '✎ 修改标题';
+    titleBtn.textContent = L10N.t('✎ 修改标题');
     titleBtn.onclick = async (e) => {
       e.stopPropagation();
       closePagePopover();
-      const next = prompt('修改入口页面标题：', config.title || '本地服务中心');
+      const next = prompt(L10N.t('修改入口页面标题：'), config.title || L10N.t('本地服务中心'));
       if (next && next.trim()) {
         config.title = next.trim();
         document.getElementById('portalTitle').textContent = config.title;
@@ -665,11 +667,11 @@
       const tab = document.createElement('button');
       tab.type = 'button';
       tab.className = 'page-tab' + (isAct ? ' active' : '');
-      tab.innerHTML = `<span>${escapeMarkup(p.name)}</span>${editMode ? '<span class="page-tab-edit" title="重命名">✎</span>' : ''}${editMode && config.pages.length > 1 ? '<span class="page-tab-edit page-tab-del" title="删除分页">×</span>' : ''}`;
+      tab.innerHTML = `<span>${escapeMarkup(p.name)}</span>${editMode ? L10N.t('<span class="page-tab-edit" title="重命名">✎</span>') : ''}${editMode && config.pages.length > 1 ? L10N.t('<span class="page-tab-edit page-tab-del" title="删除分页">×</span>') : ''}`;
       tab.onclick = (e) => {
         e.stopPropagation();
         if (e.target.classList.contains('page-tab-del')) {
-          if (!confirm(`确定删除分页「${p.name}」吗？`)) return;
+          if (!confirm(L10N.tpl`确定删除分页「${p.name}」吗？`)) return;
           config.pages = config.pages.filter((x) => x.id !== p.id);
           if (currentPageId === p.id) currentPageId = config.pages[0].id;
           ensurePages();
@@ -679,7 +681,7 @@
           return;
         }
         if (e.target.classList.contains('page-tab-edit')) {
-          const next = prompt('重命名分页：', p.name);
+          const next = prompt(L10N.t('重命名分页：'), p.name);
           if (next && next.trim()) {
             p.name = next.trim();
             saveConfig();
@@ -703,10 +705,10 @@
       const addBtn = document.createElement('button');
       addBtn.type = 'button';
       addBtn.className = 'page-tab';
-      addBtn.textContent = '＋ 分页';
+      addBtn.textContent = L10N.t('＋ 分页');
       addBtn.onclick = async (e) => {
         e.stopPropagation();
-        const name = prompt('新分页名称：', `场景 ${config.pages.length + 1}`);
+        const name = prompt(L10N.t('新分页名称：'), L10N.tpl`场景 ${config.pages.length + 1}`);
         if (!name || !name.trim()) return;
         const np = { id: `page-${Date.now()}`, name: name.trim(), items: [], widgets: { enabled: [], layout: [] } };
         config.pages.push(np);
@@ -827,7 +829,7 @@
     drawer.className = 'ios6-folder-drawer';
     drawer.addEventListener('click', (e) => e.stopPropagation());
 
-    drawer.innerHTML = `
+    drawer.innerHTML = L10N.tpl`
       <div class="ios6-drawer-notch"></div>
       <div class="ios6-drawer-header">
         <input type="text" class="ios6-folder-title" value="${escapeMarkup(folder.name)}" title="点击修改文件夹名称" />
@@ -851,7 +853,7 @@
 
     const innerGrid = drawer.querySelector('.ios6-drawer-grid');
     if ((folder.items || []).length === 0) {
-      innerGrid.innerHTML = '<div style="grid-column:1/-1; color:rgba(255,255,255,0.55); font-size:13px;">文件夹为空，点击右上角 ＋ 添加应用</div>';
+      innerGrid.innerHTML = L10N.t('<div style="grid-column:1/-1; color:rgba(255,255,255,0.55); font-size:13px;">文件夹为空，点击右上角 ＋ 添加应用</div>');
     } else {
       folder.items.forEach((sub) => innerGrid.appendChild(createServiceElement(sub, folder.id)));
     }
@@ -1011,7 +1013,7 @@
   function openServiceModal(svc = null, folderId = null) {
     const isWidget = svc?.type === 'widget';
     editingWidgetId = isWidget ? (svc.widgetId || '') : '';
-    document.getElementById('serviceModalTitle').textContent = svc ? (isWidget ? '编辑组件图标' : '编辑本地服务') : '添加本地服务';
+    document.getElementById('serviceModalTitle').textContent = svc ? (isWidget ? L10N.t('编辑组件图标') : L10N.t('编辑本地服务')) : L10N.t('添加本地服务');
     document.getElementById('svcId').value = svc ? svc.id : '';
     document.getElementById('svcFolderId').value = folderId || '';
     document.getElementById('svcName').value = svc ? svc.name : '';
@@ -1026,7 +1028,7 @@
     document.getElementById('btnDeleteService').classList.toggle('hidden', !svc);
 
     const targetSel = document.getElementById('svcTargetFolder');
-    targetSel.innerHTML = '<option value="">主桌面</option>';
+    targetSel.innerHTML = L10N.t('<option value="">主桌面</option>');
     (config.items || []).filter((i) => i.type === 'folder').forEach((f) => {
       const opt = document.createElement('option');
       opt.value = f.id;
@@ -1052,7 +1054,7 @@
   }
 
   function openFolderModal(folder = null) {
-    document.getElementById('folderModalTitle').textContent = folder ? '编辑文件夹' : '新建文件夹';
+    document.getElementById('folderModalTitle').textContent = folder ? L10N.t('编辑文件夹') : L10N.t('新建文件夹');
     document.getElementById('fldId').value = folder ? folder.id : '';
     document.getElementById('fldName').value = folder ? folder.name : '';
     document.getElementById('btnDeleteFolder').classList.toggle('hidden', !folder);
@@ -1138,7 +1140,7 @@
       iconType: 'preset',
       iconValue,
       color,
-      desc: '桌面组件图标'
+      desc: L10N.t('桌面组件图标')
     });
   }
 
@@ -1155,7 +1157,7 @@
           <div style="font-size:14px; font-weight:600;">${w.name}</div>
           <div style="font-size:12px; color:var(--text-muted);">${w.desc}</div>
         </div>
-        <button type="button" class="btn ${on ? 'btn-primary' : 'glass-btn'}">${on ? '已启用' : '启用'}</button>
+        <button type="button" class="btn ${on ? 'btn-primary' : 'glass-btn'}">${on ? L10N.t('已启用') : L10N.t('启用')}</button>
       `;
       row.querySelector('button').onclick = async () => {
         if (on) {
@@ -1176,7 +1178,7 @@
       const stackHeader = document.createElement('h3');
       stackHeader.className = 'sub-heading';
       stackHeader.style.marginTop = '14px';
-      stackHeader.textContent = '桌面小组件布局与叠放 (同尺寸可叠放 · 最大 4×4)';
+      stackHeader.textContent = L10N.t('桌面小组件布局与叠放 (同尺寸可叠放 · 最大 4×4)');
       list.appendChild(stackHeader);
 
       layout.forEach((slot) => {
@@ -1185,14 +1187,14 @@
         const sizeLbl = String(slot.size || '1x1').replace('x', '×');
         const row = document.createElement('div');
         row.className = 'widget-store-item';
-        row.innerHTML = `
+        row.innerHTML = L10N.tpl`
           <div>
-            <div style="font-size:13.5px; font-weight:600;">${slot.items.length > 1 ? '📚 叠放: ' : ''}${escapeMarkup(names.join(' / '))}</div>
-            <div style="font-size:11.5px; color:var(--text-muted);">尺寸 ${escapeMarkup(sizeLbl)}${slot.items.length > 1 ? ` · 共 ${slot.items.length} 个，上下滑动切换` : ''}</div>
+            <div style="font-size:13.5px; font-weight:600;">${slot.items.length > 1 ? L10N.t('📚 叠放: ') : ''}${escapeMarkup(names.join(' / '))}</div>
+            <div style="font-size:11.5px; color:var(--text-muted);">尺寸 ${escapeMarkup(sizeLbl)}${slot.items.length > 1 ? L10N.tpl` · 共 ${slot.items.length} 个，上下滑动切换` : ''}</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            ${sameSizePeers.length > 0 ? `<select class="stack-merge-sel" style="background:rgba(15,23,42,0.8); color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:8px; padding:4px 6px; font-size:12px;"><option value="">叠放到...</option>${sameSizePeers.map((p) => `<option value="${escapeMarkup(p.id)}">${escapeMarkup(p.items.map((id) => window.PortalWidgets.getWidgetMeta(id, config)?.name || id).join(' / '))}</option>`).join('')}</select>` : ''}
-            ${slot.items.length > 1 ? '<button type="button" class="btn glass-btn btn-unstack" style="padding:5px 10px; font-size:12px;">拆分</button>' : ''}
+            ${sameSizePeers.length > 0 ? L10N.tpl`<select class="stack-merge-sel" style="background:rgba(15,23,42,0.8); color:#fff; border:1px solid rgba(255,255,255,0.2); border-radius:8px; padding:4px 6px; font-size:12px;"><option value="">叠放到...</option>${sameSizePeers.map((p) => `<option value="${escapeMarkup(p.id)}">${escapeMarkup(p.items.map((id) => window.PortalWidgets.getWidgetMeta(id, config)?.name || id).join(' / '))}</option>`).join('')}</select>` : ''}
+            ${slot.items.length > 1 ? L10N.t('<button type="button" class="btn glass-btn btn-unstack" style="padding:5px 10px; font-size:12px;">拆分</button>') : ''}
           </div>
         `;
         const sel = row.querySelector('.stack-merge-sel');
@@ -1239,15 +1241,15 @@
         const row = document.createElement('div');
         row.className = 'widget-store-item';
         const sizeTxt = String(dp.size || '2x2').replace('x', '×');
-        row.innerHTML = `
+        row.innerHTML = L10N.tpl`
           <div style="min-width:0; flex:1;">
             <div style="font-size:13.5px; font-weight:600;">${dp.type === 'report' ? '📋' : '📊'} ${escapeMarkup(dp.title)} <span class="dp-badge">${escapeMarkup(sizeTxt)}</span></div>
-            <div style="font-size:11.5px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">内网: ${escapeMarkup(dp.url)}${dp.fallbackUrl ? ' · 外网: '+escapeMarkup(dp.fallbackUrl) : ''} · ${Number(dp.refreshSec) > 0 ? `每 ${dp.refreshSec}s` : '手动'}</div>
+            <div style="font-size:11.5px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">内网: ${escapeMarkup(dp.url)}${dp.fallbackUrl ? L10N.t(' · 外网: ')+escapeMarkup(dp.fallbackUrl) : ''} · ${Number(dp.refreshSec) > 0 ? L10N.tpl`每 ${dp.refreshSec}s` : L10N.t('手动')}</div>
           </div>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="btn ${onPage ? 'btn-primary' : 'glass-btn'} btn-toggle-dp" style="padding:5px 10px; font-size:12px;">${onPage ? '当前页已启用' : '加入当前页'}</button>
-            <button type="button" class="btn glass-btn btn-ai-dp" style="padding:5px 10px;font-size:12px;">${dp.allowAI===true?'AI 已授权':'AI 未授权'}</button>
-            ${dp.fallbackUrl&&dp.authHeaderConfigured?'<button type="button" class="btn glass-btn btn-fallback-auth" style="padding:5px 10px;font-size:12px;">'+(dp.allowFallbackAuth===true?'备用认证已启用':'备用认证关闭')+'</button>':''}
+            <button type="button" class="btn ${onPage ? 'btn-primary' : 'glass-btn'} btn-toggle-dp" style="padding:5px 10px; font-size:12px;">${onPage ? L10N.t('当前页已启用') : L10N.t('加入当前页')}</button>
+            <button type="button" class="btn glass-btn btn-ai-dp" style="padding:5px 10px;font-size:12px;">${dp.allowAI===true?L10N.t('AI 已授权'):L10N.t('AI 未授权')}</button>
+            ${dp.fallbackUrl&&dp.authHeaderConfigured?'<button type="button" class="btn glass-btn btn-fallback-auth" style="padding:5px 10px;font-size:12px;">'+(dp.allowFallbackAuth===true?L10N.t('备用认证已启用'):L10N.t('备用认证关闭'))+'</button>':''}
             <button type="button" class="btn btn-danger btn-del-dp" style="padding:5px 10px; font-size:12px;">删除</button>
           </div>
         `;
@@ -1263,9 +1265,9 @@
           renderWidgetsModal();
         };
         row.querySelector('.btn-ai-dp').onclick=async()=>{dp.allowAI=dp.allowAI!==true;if(await saveConfig())renderWidgetsModal();};
-        const fallbackBtn=row.querySelector('.btn-fallback-auth');if(fallbackBtn)fallbackBtn.onclick=async()=>{const enabled=dp.allowFallbackAuth===true;if(!enabled&&!confirm('确认允许把认证头同时发给备用接口？请核对该接口地址。'))return;dp.allowFallbackAuth=!enabled;if(await saveConfig())renderWidgetsModal();};
+        const fallbackBtn=row.querySelector('.btn-fallback-auth');if(fallbackBtn)fallbackBtn.onclick=async()=>{const enabled=dp.allowFallbackAuth===true;if(!enabled&&!confirm(L10N.t('确认允许把认证头同时发给备用接口？请核对该接口地址。')))return;dp.allowFallbackAuth=!enabled;if(await saveConfig())renderWidgetsModal();};
         row.querySelector('.btn-del-dp').onclick = async () => {
-          if(!confirm('确定删除该数据插件？所有页面中的组件也将移除。'))return;
+          if(!confirm(L10N.t('确定删除该数据插件？所有页面中的组件也将移除。')))return;
           config.widgets.dataPlugins = (config.widgets.dataPlugins || []).filter((x) => x.id !== dp.id);
           (config.pages || []).forEach((p) => {
             if (p.widgets) {
@@ -1287,16 +1289,16 @@
     const hasCalc = hasWidgetIcon('calculator');
     const calcRow = document.createElement('div');
     calcRow.className = 'widget-store-item';
-    calcRow.innerHTML = `
+    calcRow.innerHTML = L10N.tpl`
       <div>
         <div style="font-size:14px; font-weight:600;">🧮 计算器（桌面图标）</div>
         <div style="font-size:12px; color:var(--text-muted);">在主桌面显示计算器图标，点击直接打开</div>
       </div>
-      <button type="button" class="btn ${hasCalc ? 'btn-primary' : 'glass-btn'}">${hasCalc ? '已在桌面' : '加到桌面'}</button>
+      <button type="button" class="btn ${hasCalc ? 'btn-primary' : 'glass-btn'}">${hasCalc ? L10N.t('已在桌面') : L10N.t('加到桌面')}</button>
     `;
     calcRow.querySelector('button').onclick = async () => {
       if (!hasCalc) {
-        addWidgetIconToGrid('calculator', '计算器', 'calculator', '#f59e0b');
+        addWidgetIconToGrid('calculator', L10N.t('计算器'), 'calculator', '#f59e0b');
         await saveConfig();
         renderGrid();
         renderWidgetsModal();
@@ -1311,14 +1313,14 @@
       const onCardPage = cw.display !== 'modal' && enabled.includes(cw.id);
       const row = document.createElement('div');
       row.className = 'widget-store-item';
-      row.innerHTML = `
+      row.innerHTML = L10N.tpl`
         <div>
           <div style="font-size:14px; font-weight:600;">🧩 ${escapeMarkup(cw.title)}</div>
-          <div style="font-size:12px; color:var(--text-muted);">${cw.kind === 'iframe' ? 'Iframe 网页' : 'HTML/JS 代码'} · ${cw.display === 'modal' ? '弹窗图标' : '桌面卡片'}</div>
+          <div style="font-size:12px; color:var(--text-muted);">${cw.kind === 'iframe' ? L10N.t('Iframe 网页') : L10N.t('HTML/JS 代码')} · ${cw.display === 'modal' ? L10N.t('弹窗图标') : L10N.t('桌面卡片')}</div>
         </div>
         <div style="display:flex; gap:6px;">
-          ${cw.display === 'modal' && !onDesktop ? '<button type="button" class="btn glass-btn btn-pin-cw" style="padding:5px 10px; font-size:12px;">加到桌面</button>' : ''}
-          ${cw.display !== 'modal' ? `<button type="button" class="btn ${onCardPage ? 'btn-primary' : 'glass-btn'} btn-toggle-cw" style="padding:5px 10px; font-size:12px;">${onCardPage ? '当前页已启用' : '加入当前页'}</button>` : ''}
+          ${cw.display === 'modal' && !onDesktop ? L10N.t('<button type="button" class="btn glass-btn btn-pin-cw" style="padding:5px 10px; font-size:12px;">加到桌面</button>') : ''}
+          ${cw.display !== 'modal' ? `<button type="button" class="btn ${onCardPage ? 'btn-primary' : 'glass-btn'} btn-toggle-cw" style="padding:5px 10px; font-size:12px;">${onCardPage ? L10N.t('当前页已启用') : L10N.t('加入当前页')}</button>` : ''}
           <button type="button" class="btn btn-danger btn-del-cw" style="padding:5px 10px; font-size:12px;">删除</button>
         </div>
       `;
@@ -1385,13 +1387,14 @@
     const res = await fetch(`/api/config?_=${Date.now()}`, { cache: 'no-store' });
     if(!res.ok){
       let detail='';try{detail=(await res.json()).error||'';}catch{}
-      showSaveError(detail||'无法读取配置，已停止初始化');return;
+      showSaveError(detail||L10N.t('无法读取配置，已停止初始化'));return;
     }
     config=await res.json();
     config.updatedAt=Number(config.updatedAt||0);
     savedBase=copyConfig(config);
+    if(L10N.syncFromConfig(config.uiLocale)){location.reload();return;}
 
-    document.getElementById('portalTitle').textContent = config.title || '本地服务中心';
+    document.getElementById('portalTitle').textContent = config.title || L10N.t('本地服务中心');
     document.getElementById('hostBadge').textContent = window.location.hostname;
     document.getElementById('searchEngine').value = config.searchEngine || 'bing';
 
@@ -1416,7 +1419,7 @@
       s.type = 'button';
       s.className = 'swatch';
       s.dataset.color = c;
-      s.title = c === 'transparent' ? '透明（无底色）' : c;
+      s.title = c === 'transparent' ? L10N.t('透明（无底色）') : c;
       s.setAttribute('aria-label', s.title);
       if (c === 'transparent') s.classList.add('swatch-transparent');
       else s.style.backgroundColor = c;
@@ -1455,7 +1458,7 @@
       document.getElementById('hubAiMode').value = ai.mode || 'openai';
       document.getElementById('hubAiModel').value = ai.model || 'gpt-4o-mini';
       document.getElementById('hubAiKey').value='';
-      document.getElementById('hubAiKey').placeholder=ai.apiKeyConfigured?'已配置；留空保留':'未配置（可留空）';
+      document.getElementById('hubAiKey').placeholder=ai.apiKeyConfigured?L10N.t('已配置；留空保留'):L10N.t('未配置（可留空）');
       document.getElementById('hubAiClearKey').checked=false;
       document.getElementById('hubAiTemperature').value=ai.temperature??'';
       document.getElementById('hubAiMaxTokens').value=ai.maxOutputTokens??'';
@@ -1468,8 +1471,8 @@
       editMode = active;
       editBtn.classList.toggle('active', editMode);
       settingsHubBtn.classList.toggle('active', editMode);
-      document.getElementById('hubEditTitle').textContent = editMode ? '退出编辑模式' : '编辑模式';
-      document.getElementById('hubEditSub').textContent = editMode ? '当前已开启，单击空白处可退出' : '开启后可调整大小、拖动对齐或删除';
+      document.getElementById('hubEditTitle').textContent = editMode ? L10N.t('退出编辑模式') : L10N.t('编辑模式');
+      document.getElementById('hubEditSub').textContent = editMode ? L10N.t('当前已开启，单击空白处可退出') : L10N.t('开启后可调整大小、拖动对齐或删除');
       document.getElementById('servicesGrid').classList.toggle('editing', editMode);
       window.PortalWidgets.renderWidgets(config, saveConfig, resolveUrl, editMode);
       renderPageTabs();
@@ -1493,6 +1496,15 @@
         openAiSettings: openAiSettingsModal
       });
     };
+    const lang=document.getElementById('portalLanguage'),langSave=document.getElementById('portalLanguageSave');
+    lang.value=L10N.locale();
+    langSave.onclick=async()=>{
+      const next=L10N.normalize(lang.value),old=config.uiLocale;
+      if(next===L10N.locale())return;
+      langSave.disabled=true;config.uiLocale=next;
+      if(await saveConfig()){L10N.remember(next);location.reload();}
+      else{if(old===undefined)delete config.uiLocale;else config.uiLocale=old;lang.value=L10N.locale();langSave.disabled=false;}
+    };
     document.getElementById('btnSettingsHub').onclick = () => showModal('settingsHubModal');
     document.getElementById('btnAddService').onclick = () => openServiceModal(null, null);
     document.getElementById('btnAddFolder').onclick = () => openFolderModal(null);
@@ -1512,12 +1524,12 @@
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        alert(data.error || '修改失败');
+        alert(data.error || L10N.t('修改失败'));
         return;
       }
       document.getElementById('lockSettingsForm').reset();
       closeModals();
-      alert('锁屏密码已更新');
+      alert(L10N.t('锁屏密码已更新'));
     };
     document.getElementById('btnWidgets').onclick = () => { renderWidgetsModal(); showModal('widgetsModal'); };
     let moduleDraft=[];
@@ -1539,12 +1551,12 @@
     document.getElementById('btnNextBg').onclick = () => refreshBackground(true);
 
     document.getElementById('hubAiModels').onclick=async()=>{
-      const btn=document.getElementById('hubAiModels'),status=document.getElementById('hubAiTestStatus'),list=document.getElementById('hubAiModelList');btn.disabled=true;status.textContent='正在获取模型…';
-      try{const r=await fetch('/api/ai/models',{cache:'no-store'}),j=await r.json();if(!r.ok)throw Error(j.error||'模型列表获取失败');list.replaceChildren();for(const name of j.models||[]){const option=document.createElement('option');option.value=name;list.append(option);}status.textContent='已获取 '+list.children.length+' 个模型，可在模型名称框选择';document.getElementById('hubAiModel').focus();}catch(e){status.textContent=e.message;}finally{btn.disabled=false;}
+      const btn=document.getElementById('hubAiModels'),status=document.getElementById('hubAiTestStatus'),list=document.getElementById('hubAiModelList');btn.disabled=true;status.textContent=L10N.t('正在获取模型…');
+      try{const r=await fetch('/api/ai/models',{cache:'no-store'}),j=await r.json();if(!r.ok)throw Error(j.error||L10N.t('模型列表获取失败'));list.replaceChildren();for(const name of j.models||[]){const option=document.createElement('option');option.value=name;list.append(option);}status.textContent=L10N.t('已获取 ')+list.children.length+L10N.t(' 个模型，可在模型名称框选择');document.getElementById('hubAiModel').focus();}catch(e){status.textContent=e.message;}finally{btn.disabled=false;}
     };
     document.getElementById('hubAiTest').onclick=async()=>{
-      const btn=document.getElementById('hubAiTest'),status=document.getElementById('hubAiTestStatus');btn.disabled=true;status.textContent='正在测试…';
-      try{const r=await fetch('/api/ai/test',{method:'POST',cache:'no-store'}),j=await r.json();status.textContent=r.ok&&j.ok?'连接成功 · '+j.elapsedMs+' ms':(j.error||'连接失败');}catch{status.textContent='连接失败，请检查网络';}finally{btn.disabled=false;}
+      const btn=document.getElementById('hubAiTest'),status=document.getElementById('hubAiTestStatus');btn.disabled=true;status.textContent=L10N.t('正在测试…');
+      try{const r=await fetch('/api/ai/test',{method:'POST',cache:'no-store'}),j=await r.json();status.textContent=r.ok&&j.ok?L10N.t('连接成功 · ')+j.elapsedMs+' ms':(j.error||L10N.t('连接失败'));}catch{status.textContent=L10N.t('连接失败，请检查网络');}finally{btn.disabled=false;}
     };
     document.getElementById('aiConfigForm').onsubmit = async (e) => {
       e.preventDefault();
@@ -1620,10 +1632,10 @@
 
       if (!bookmarks.length && svcMatches.length === 0 && reportMatches.length === 0) {
         const hasUnloaded = (config.widgets?.dataPlugins || []).some((p) => !window.__dpCache?.[p.id]);
-        omniResults.innerHTML = `
+        omniResults.innerHTML = L10N.tpl`
           <div class="omni-group-title">
             <span>未找到“${escapeHtml(raw)}”的匹配项</span>
-            ${hasUnloaded && !fetchMissing ? '<button type="button" class="btn glass-btn omni-load-all" style="padding:2px 8px;font-size:11px;">搜索跨页全部报表</button>' : ''}
+            ${hasUnloaded && !fetchMissing ? L10N.t('<button type="button" class="btn glass-btn omni-load-all" style="padding:2px 8px;font-size:11px;">搜索跨页全部报表</button>') : ''}
           </div>
         `;
         omniResults.classList.remove('hidden');
@@ -1631,7 +1643,7 @@
         if (loadBtn) {
           loadBtn.onclick = (e) => {
             e.stopPropagation();
-            loadBtn.textContent = '加载中...';
+            loadBtn.textContent = L10N.t('加载中...');
             updateOmniResults(true);
           };
         }
@@ -1640,24 +1652,24 @@
 
       let html = '';
       if (bookmarks.length) {
-        html += '<div class="omni-group-title"><span>书签 (' + bookmarks.length +
-          ')</span><button class="btn glass-btn bm-show-all" type="button">查看全部</button></div>';
+        html += L10N.t('<div class="omni-group-title"><span>书签 (') + bookmarks.length +
+          L10N.t(')</span><button class="btn glass-btn bm-show-all" type="button">查看全部</button></div>');
         bookmarks.slice(0, 5).forEach((b, i) => {
           html += '<div class="omni-item" data-bm-idx="' + i + '"><div class="omni-item-head"><span class="omni-item-title">' +
             highlightKw(b.title, raw) + '</span></div><div class="omni-item-sub">' +
-            escapeHtml((b.path.join(' / ') || '根目录') + ' · ' + new URL(b.url).host) + '</div></div>';
+            escapeHtml((b.path.join(' / ') || L10N.t('根目录')) + ' · ' + new URL(b.url).host) + '</div></div>';
         });
       }
       if (reportMatches.length > 0) {
         const hasUnloaded = (config.widgets?.dataPlugins || []).some((p) => !window.__dpCache?.[p.id]);
-        html += `<div class="omni-group-title"><span>📋 巡检报表与指标 (${reportMatches.length})</span>${hasUnloaded && !fetchMissing ? '<button type="button" class="btn glass-btn omni-load-all" style="padding:2px 8px;font-size:11px;">搜跨页全部报表</button>' : ''}</div>`;
+        html += L10N.tpl`<div class="omni-group-title"><span>📋 巡检报表与指标 (${reportMatches.length})</span>${hasUnloaded && !fetchMissing ? L10N.t('<button type="button" class="btn glass-btn omni-load-all" style="padding:2px 8px;font-size:11px;">搜跨页全部报表</button>') : ''}</div>`;
         reportMatches.slice(0, 12).forEach((m, idx) => {
           const sample = m.sampleRows.map((r) => r.join(' · ')).join(' | ');
           html += `
             <div class="omni-item" data-report-idx="${idx}">
               <div class="omni-item-head">
                 <span class="omni-item-title">${m.plugin.type === 'report' ? '📋' : '📊'} ${highlightKw(m.title, raw)}</span>
-                <span class="omni-item-badge">${m.matchCount > 0 ? `命中 ${m.matchCount} 行` : '标题匹配'}</span>
+                <span class="omni-item-badge">${m.matchCount > 0 ? L10N.tpl`命中 ${m.matchCount} 行` : L10N.t('标题匹配')}</span>
               </div>
               ${sample ? `<div class="omni-item-sub">${highlightKw(sample, raw)}</div>` : ''}
             </div>
@@ -1665,9 +1677,9 @@
         });
       }
       if (svcMatches.length > 0) {
-        html += `<div class="omni-group-title"><span>🔗 服务快捷方式 (${svcMatches.length})</span></div>`;
+        html += L10N.tpl`<div class="omni-group-title"><span>🔗 服务快捷方式 (${svcMatches.length})</span></div>`;
         svcMatches.forEach((s, idx) => {
-          html += `
+          html += L10N.tpl`
             <div class="omni-item" data-svc-idx="${idx}">
               <div class="omni-item-head">
                 <span class="omni-item-title">${highlightKw(s.name, raw)}</span>
@@ -1693,7 +1705,7 @@
       if (loadBtn) {
         loadBtn.onclick = (e) => {
           e.stopPropagation();
-          loadBtn.textContent = '加载中...';
+          loadBtn.textContent = L10N.t('加载中...');
           updateOmniResults(true);
         };
       }
@@ -1808,7 +1820,7 @@
     document.getElementById('svcIconFile').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      if(file.size>5*1024*1024){showSaveError('图片最大 5 MiB');return;}
+      if(file.size>5*1024*1024){showSaveError(L10N.t('图片最大 5 MiB'));return;}
       const dataUrl = await readFileAsDataUrl(file);
       const up = await fetch('/api/upload', {
         method: 'POST',
@@ -1820,7 +1832,7 @@
         uploadedIconUrl = resData.url;
         document.getElementById('svcIconUploadPreview').innerHTML = `<img src="${uploadedIconUrl}" style="width:48px;height:48px;border-radius:10px;margin-top:8px;" />`;
       } else {
-        showSaveError('图标上传失败：' + (resData.error || `HTTP ${up.status}`));
+        showSaveError(L10N.t('图标上传失败：') + (resData.error || `HTTP ${up.status}`));
       }
     });
 
@@ -1865,7 +1877,7 @@
       if(oldItem&&oldFolderId===targetFolderId){
         const siblings=oldFolderId?(config.items.find(x=>x.type==='folder'&&x.id===oldFolderId)?.items||[]):config.items;
         const index=siblings.findIndex(x=>x.id===id);
-        if(index<0){showSaveError('原服务位置已变化，请刷新后重试');return;}
+        if(index<0){showSaveError(L10N.t('原服务位置已变化，请刷新后重试'));return;}
         siblings[index]=svcObj;
         if(targetFolderId)openFolderId=targetFolderId;
       }else{
@@ -1880,7 +1892,7 @@
       try {
         saved = await saveConfig();
       } catch (err) {
-        showSaveError('保存失败：' + ((err && err.message) || err));
+        showSaveError(L10N.t('保存失败：') + ((err && err.message) || err));
         return;
       }
       if (!saved) return;
@@ -1946,7 +1958,7 @@
     document.getElementById('bgFileInput').addEventListener('change', async (e) => {
       const files = Array.from(e.target.files || []);
       for (const file of files) {
-        if(file.size>5*1024*1024){showSaveError('图片最大 5 MiB');continue;}
+        if(file.size>5*1024*1024){showSaveError(L10N.t('图片最大 5 MiB'));continue;}
         const dataUrl = await readFileAsDataUrl(file);
         const up = await fetch('/api/upload', {
           method: 'POST',
@@ -1959,7 +1971,7 @@
           config.background.customImages.push(data.url);
           config.background.customIndex = config.background.customImages.length - 1;
         } else {
-          showSaveError('背景上传失败：' + (data.error || `HTTP ${up.status}`));
+          showSaveError(L10N.t('背景上传失败：') + (data.error || `HTTP ${up.status}`));
         }
       }
       await saveConfig();
@@ -2014,14 +2026,14 @@
         const text = await file.text();
         const parsed = JSON.parse(text);
         if(parsed&&(Array.isArray(parsed.items)||Array.isArray(parsed.pages))){
-          if(!confirm('导入将替换当前门户配置，并在服务器保留原配置备份。继续？'))return;
+          if(!confirm(L10N.t('导入将替换当前门户配置，并在服务器保留原配置备份。继续？')))return;
           const before=config,oldPage=currentPageId;
           config=parsed;config.updatedAt=Number(savedBase?.updatedAt||0);currentPageId=null;ensurePages();
           if(await saveConfig(true))location.reload();
           else{config=before;currentPageId=oldPage;ensurePages();}
-        }else alert('配置文件格式无效');
+        }else alert(L10N.t('配置文件格式无效'));
       } catch {
-        alert('配置文件格式无效');
+        alert(L10N.t('配置文件格式无效'));
       }
     };
 
@@ -2043,10 +2055,10 @@
         const statusEl = document.getElementById('dpTestStatus');
         const previewEl = document.getElementById('dpTestPreview');
         if (!url && !fallbackUrl) {
-          statusEl.textContent = '请先填写内网或外网数据接口 URL';
+          statusEl.textContent = L10N.t('请先填写内网或外网数据接口 URL');
           return;
         }
-        statusEl.textContent = '正在测试连接...';
+        statusEl.textContent = L10N.t('正在测试连接...');
         previewEl.classList.add('hidden');
         try {
           const res = await fetch('/api/data-plugin/test', {
@@ -2055,10 +2067,10 @@
             body: JSON.stringify({ url, fallbackUrl, authHeader,allowFallbackAuth:document.getElementById('dpFallbackAuth').checked })
           });
           const data = await res.json();
-          if (!res.ok || !data.ok) throw new Error(data.error || '请求失败');
+          if (!res.ok || !data.ok) throw new Error(data.error || L10N.t('请求失败'));
           statusEl.textContent = data.route === 'extranet'
-            ? '⚠️ 内网不通，已自动切换外网连接成功'
-            : '✅ 内网连接成功';
+            ? L10N.t('⚠️ 内网不通，已自动切换外网连接成功')
+            : L10N.t('✅ 内网连接成功');
           previewEl.textContent = JSON.stringify(data.data, null, 2).slice(0, 1200);
           previewEl.classList.remove('hidden');
         } catch (err) {
@@ -2101,7 +2113,7 @@
 
     // Custom Widget Form
     document.getElementById('cwKind').onchange = (e) => {
-      document.getElementById('cwSourceLabel').textContent = e.target.value === 'iframe' ? '网页 URL' : 'HTML / JS 代码';
+      document.getElementById('cwSourceLabel').textContent = e.target.value === 'iframe' ? L10N.t('网页 URL') : L10N.t('HTML / JS 代码');
     };
 
     document.getElementById('customWidgetForm').onsubmit = async (e) => {
@@ -2133,7 +2145,7 @@
     let changed = false;
     if (!config.widgets.calcIconInitialized) {
       config.widgets.calcIconInitialized = true;
-      addWidgetIconToGrid('calculator', '计算器', 'calculator', '#f59e0b');
+      addWidgetIconToGrid('calculator', L10N.t('计算器'), 'calculator', '#f59e0b');
       changed = true;
     }
     // Preserve the existing enabled list. Never force optional widgets into old/new profiles.
@@ -2168,13 +2180,13 @@
       active: () => currentPageId,
       async pin(b, pageId, folderId, monitor) {
         const page = config.pages.find(p => p.id === pageId);
-        if (!page) throw Error('桌面已变更，请重试');
+        if (!page) throw Error(L10N.t('桌面已变更，请重试'));
         const dst = folderId ? page.items.find(i => i.id === folderId && i.type === 'folder')?.items : page.items;
-        if (!dst) throw Error('目标文件夹已变更');
+        if (!dst) throw Error(L10N.t('目标文件夹已变更'));
         const urlKey = window.BookmarkCore.address(b.url).key;
         const entries = page.items.flatMap(x => x.type === 'folder' ? x.items : [x]);
         if (entries.some(x => window.BookmarkCore.address(resolveUrl(x.url))?.key === urlKey)) {
-          throw Error('该网址已在此桌面或其文件夹内');
+          throw Error(L10N.t('该网址已在此桌面或其文件夹内'));
         }
         const item = {
           id: 'bm-' + b.id + '-' + Date.now(), type:'service', name:b.title, url:b.url,
@@ -2185,7 +2197,7 @@
         if (!await saveConfig(false, true)) {
           const i = dst.indexOf(item);
           if (i !== -1) dst.splice(i, 1);
-          throw Error('桌面保存失败，请刷新后重试');
+          throw Error(L10N.t('桌面保存失败，请刷新后重试'));
         }
         renderGrid();
         if (monitor) checkAllStatuses();

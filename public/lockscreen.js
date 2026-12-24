@@ -1,4 +1,5 @@
 (function () {
+  const L10N=window.PortalI18n;
   const KEYPAD = [
     { d: '1', sub: '' },
     { d: '2', sub: 'ABC' },
@@ -11,7 +12,7 @@
     { d: '9', sub: 'WXYZ' },
     { d: '', sub: '' },
     { d: '0', sub: '' },
-    { d: 'BS', sub: '删除' }
+    { d: 'BS', sub: L10N.t('删除') }
   ];
 
   let clockTimer = null;
@@ -135,7 +136,7 @@
           <div class="ios-lock-time" id="iosLockTime"></div>
         </div>
         <div class="ios-lock-prompt" id="iosLockPrompt">
-          ${isSetup ? '首次使用 · 请设置 6 位锁屏密码' : '输入密码'}
+          ${isSetup ? L10N.t('首次使用 · 请设置 6 位锁屏密码') : L10N.t('输入密码')}
         </div>
         <div class="ios-lock-dots" id="iosLockDots">
           ${Array.from({ length: pinLength }).map(() => '<span class="ios-lock-dot"></span>').join('')}
@@ -145,7 +146,7 @@
           ${KEYPAD.map((k) => {
             if (!k.d) return '<div class="ios-key-spacer"></div>';
             if (k.d === 'BS') {
-              return `<button type="button" class="ios-key-action" data-key="BS">删除</button>`;
+              return L10N.tpl`<button type="button" class="ios-key-action" data-key="BS">删除</button>`;
             }
             return `
               <button type="button" class="ios-key" data-key="${k.d}">
@@ -172,8 +173,8 @@
       const now = new Date();
       const t = screen.querySelector('#iosLockTime');
       const d = screen.querySelector('#iosLockDate');
-      if (t) t.textContent = now.toLocaleTimeString('zh-CN', { hour12: false, hour: '2-digit', minute: '2-digit' });
-      if (d) d.textContent = now.toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' });
+      if (t) t.textContent = now.toLocaleTimeString(L10N.locale(), { hour12: false, hour: '2-digit', minute: '2-digit' });
+      if (d) d.textContent = now.toLocaleDateString(L10N.locale(), { month: 'long', day: 'numeric', weekday: 'long' });
     };
     updateClock();
     clearInterval(clockTimer);
@@ -204,14 +205,14 @@
         entered = '';
         renderDots();
         errEl.textContent = '';
-        promptEl.textContent = '请再次输入以确认密码';
+        promptEl.textContent = L10N.t('请再次输入以确认密码');
         return;
       }
       if (isSetup && firstSetupPin) {
         if (entered !== firstSetupPin) {
           firstSetupPin = '';
-          promptEl.textContent = '首次使用 · 请设置 6 位锁屏密码';
-          shakeError('两次输入的密码不一致，请重新设置');
+          promptEl.textContent = L10N.t('首次使用 · 请设置 6 位锁屏密码');
+          shakeError(L10N.t('两次输入的密码不一致，请重新设置'));
           return;
         }
       }
@@ -228,7 +229,7 @@
         const data = await res.json();
         if (!res.ok || !data.ok) {
           busy = false;
-          shakeError(data.error || '密码错误');
+          shakeError(data.error || L10N.t('密码错误'));
           return;
         }
         clearInterval(clockTimer);
@@ -243,7 +244,7 @@
         }, 320);
       } catch {
         busy = false;
-        shakeError('网络错误，请重试');
+        shakeError(L10N.t('网络错误，请重试'));
       }
     }
 
