@@ -277,14 +277,92 @@
           "color": "#0ea5e9",
           "monitor": false,
           "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-board",
+          "type": "service",
+          "name": "Project board",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "layers",
+          "color": "#6366f1",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-ai",
+          "type": "service",
+          "name": "AI workspace",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "sparkles",
+          "color": "#8b5cf6",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-media",
+          "type": "service",
+          "name": "Media library",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "play",
+          "color": "#ec4899",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-home-lab",
+          "type": "service",
+          "name": "Home lab",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "home",
+          "color": "#10b981",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-security",
+          "type": "service",
+          "name": "Security",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "shield",
+          "color": "#f59e0b",
+          "monitor": false,
+          "desc": "Demo shortcut"
         }
       ],
       "widgets": {
         "enabled": [
+          "system",
+          "pomodoro",
           "dp-demo-capacity",
-          "pomodoro"
+          "news",
+          "files",
+          "clipboard",
+          "bm-star",
+          "cw-demo-focus",
+          "notes"
         ],
         "layout": [
+          {
+            "id": "slot-system",
+            "size": "1x1",
+            "items": [
+              "system"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-pomodoro",
+            "size": "1x1",
+            "items": [
+              "pomodoro"
+            ],
+            "activeIndex": 0
+          },
           {
             "id": "slot-dp-demo-capacity",
             "size": "2x2",
@@ -294,10 +372,184 @@
             "activeIndex": 0
           },
           {
-            "id": "slot-pomodoro",
+            "id": "slot-news",
+            "size": "3x2",
+            "items": [
+              "news"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-files",
+            "size": "2x2",
+            "items": [
+              "files"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-clipboard",
+            "size": "2x2",
+            "items": [
+              "clipboard"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-bm-star",
+            "size": "2x2",
+            "items": [
+              "bm-star"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-cw-demo-focus",
+            "size": "1x1",
+            "items": [
+              "cw-demo-focus"
+            ],
+            "activeIndex": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo-ops",
+      "name": "Operations · Demo",
+      "items": [
+        {
+          "id": "demo-gateway",
+          "type": "service",
+          "name": "Gateway",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "server",
+          "color": "#2563eb",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-metrics",
+          "type": "service",
+          "name": "Metrics",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "cpu",
+          "color": "#0891b2",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-logs",
+          "type": "service",
+          "name": "Logs",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "terminal",
+          "color": "#475569",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-backups",
+          "type": "service",
+          "name": "Backups",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "cloud",
+          "color": "#0284c7",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-automation",
+          "type": "service",
+          "name": "Automation",
+          "url": "https://example.org",
+          "iconType": "preset",
+          "iconValue": "workflow",
+          "color": "#7c3aed",
+          "monitor": false,
+          "desc": "Demo shortcut"
+        },
+        {
+          "id": "demo-runbooks",
+          "type": "folder",
+          "name": "Runbooks",
+          "items": [
+            {
+              "id": "demo-runbook-network",
+              "type": "service",
+              "name": "Network checks",
+              "url": "https://example.org",
+              "iconType": "preset",
+              "iconValue": "globe",
+              "color": "#64748b",
+              "monitor": false,
+              "desc": "Demo shortcut"
+            },
+            {
+              "id": "demo-runbook-restore",
+              "type": "service",
+              "name": "Restore guide",
+              "url": "https://example.org",
+              "iconType": "preset",
+              "iconValue": "book",
+              "color": "#0f766e",
+              "monitor": false,
+              "desc": "Demo shortcut"
+            }
+          ]
+        }
+      ],
+      "widgets": {
+        "enabled": [
+          "bm-quick",
+          "cw-demo-slo",
+          "clock",
+          "dp-demo-latency",
+          "dp-demo-alerts",
+          "notes"
+        ],
+        "layout": [
+          {
+            "id": "slot-bm-quick",
+            "size": "4x1",
+            "items": [
+              "bm-quick"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-cw-demo-slo",
             "size": "2x1",
             "items": [
-              "pomodoro"
+              "cw-demo-slo"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-clock",
+            "size": "1x1",
+            "items": [
+              "clock"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-dp-demo-latency",
+            "size": "3x2",
+            "items": [
+              "dp-demo-latency"
+            ],
+            "activeIndex": 0
+          },
+          {
+            "id": "slot-dp-demo-alerts",
+            "size": "4x2",
+            "items": [
+              "dp-demo-alerts"
             ],
             "activeIndex": 0
           }
@@ -370,6 +622,34 @@
         "pinned": true,
         "hidden": false,
         "tintIndex": 2
+      },
+      {
+        "id": "demo-note-workspace",
+        "pageId": "demo-workspace",
+        "title": "DEMO · Focus",
+        "content": "## Today\n\n- [x] Review priorities\n- [ ] Ship the demo\n- [ ] Write release notes\n\n**Simulated note.**",
+        "preview": true,
+        "x": 1035,
+        "y": 820,
+        "width": 320,
+        "height": 240,
+        "pinned": true,
+        "hidden": false,
+        "tintIndex": 1
+      },
+      {
+        "id": "demo-note-ops",
+        "pageId": "demo-ops",
+        "title": "DEMO · On call",
+        "content": "## Handover\n\n- Gateway healthy\n- Worker latency elevated\n- Backup verified\n\n**All values are simulated.**",
+        "preview": true,
+        "x": 1035,
+        "y": 610,
+        "width": 320,
+        "height": 250,
+        "pinned": true,
+        "hidden": false,
+        "tintIndex": 3
       }
     ],
     "customWidgets": [
@@ -388,6 +668,22 @@
         "kind": "html",
         "size": "1x1",
         "source": "<!doctype html><html><body style=\"margin:0;background:transparent;color:#e2e8f0;font:13px system-ui\"><div style=\"padding:8px\"><div style=\"font-size:24px;font-weight:700;color:#86efac\">99.5%</div><p style=\"margin:6px 0\">Availability</p><span style=\"font-size:11px;color:#94a3b8\">Sample only</span></div></body></html>"
+      },
+      {
+        "id": "cw-demo-focus",
+        "title": "DEMO · Focus",
+        "display": "card",
+        "kind": "html",
+        "size": "1x1",
+        "source": "<!doctype html><html><body style=\"margin:0;background:transparent;font:13px system-ui;color:#e2e8f0\"><div style=\"padding:8px\"><div style=\"font-size:12px;color:#94a3b8\">DEEP WORK</div><div style=\"font-size:30px;font-weight:750;color:#c4b5fd;margin:8px 0\">2.5 h</div><div>3 sessions · sample</div></div></body></html>"
+      },
+      {
+        "id": "cw-demo-slo",
+        "title": "DEMO · Error budget",
+        "display": "card",
+        "kind": "html",
+        "size": "2x1",
+        "source": "<!doctype html><html><body style=\"margin:0;background:transparent;font:13px system-ui;color:#e2e8f0\"><div style=\"padding:10px\"><div style=\"display:flex;justify-content:space-between\"><span>ERROR BUDGET</span><b style=\"color:#86efac\">82% left</b></div><div style=\"height:9px;border-radius:99px;background:#334155;margin:14px 0 8px\"><div style=\"height:9px;width:82%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#38bdf8)\"></div></div><small style=\"color:#94a3b8\">30-day simulated window</small></div></body></html>"
       }
     ],
     "dataPlugins": [
@@ -544,6 +840,92 @@
             "unit": "%",
             "delta": "Sample only"
           }
+        }
+      },
+      {
+        "id": "dp-demo-latency",
+        "title": "DEMO · Latency by service",
+        "type": "chart",
+        "chartType": "bar",
+        "size": "3x2",
+        "refreshSec": 0,
+        "allowAI": false,
+        "inlineData": {
+          "title": "DEMO · Latency by service",
+          "labels": [
+            "Gateway",
+            "Search",
+            "Worker",
+            "Queue",
+            "Archive"
+          ],
+          "series": [
+            {
+              "name": "p95 ms",
+              "data": [
+                42,
+                58,
+                124,
+                76,
+                35
+              ]
+            }
+          ],
+          "kpi": {
+            "value": 124,
+            "unit": "ms",
+            "delta": "p95 sample"
+          }
+        }
+      },
+      {
+        "id": "dp-demo-alerts",
+        "title": "DEMO · Alert queue",
+        "type": "report",
+        "chartType": "table",
+        "size": "4x2",
+        "refreshSec": 0,
+        "allowAI": false,
+        "inlineData": {
+          "title": "DEMO · Alert queue",
+          "columns": [
+            "Severity",
+            "Signal",
+            "Owner",
+            "Age"
+          ],
+          "rows": [
+            [
+              "Warning",
+              "Worker latency above sample threshold",
+              "Ops",
+              "18 min"
+            ],
+            [
+              "Info",
+              "Backup verification completed",
+              "Platform",
+              "42 min"
+            ],
+            [
+              "Warning",
+              "Queue depth trending upward",
+              "Backend",
+              "1 h"
+            ],
+            [
+              "Info",
+              "Certificate renewal scheduled",
+              "Security",
+              "2 h"
+            ],
+            [
+              "OK",
+              "Gateway checks recovered",
+              "Network",
+              "3 h"
+            ]
+          ]
         }
       }
     ],
